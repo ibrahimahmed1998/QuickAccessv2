@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+<head id="head">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Skills</title>
+<link rel="icon" href="../../css/icon1.jpg" type="image/x-icon">
+<link rel="stylesheet" type="text/css" href="../../css/css/bootstrap.min.css" />
+<link rel="stylesheet" type="text/css" href="../../css/new2.css" />
+<style>
+	body#test { zoom: 0.8; }
+
+	.sk {
+		--sk-bg: #0b1220;
+		--sk-panel: #111a2e;
+		--sk-panel-2: #16223b;
+		--sk-border: #24324f;
+		--sk-text: #e6edf7;
+		--sk-muted: #8ea0bd;
+		--sk-accent: #10a37f;
+		--sk-accent-2: #6366f1;
+		--sk-code: #0a0f1c;
+		max-width: 1200px; margin: 24px auto 60px; padding: 0 18px;
+		color: var(--sk-text); font-family: "Segoe UI", system-ui, sans-serif;
+		direction: ltr; text-align: left;
+	}
+	html[data-theme="light"] .sk {
+		--sk-bg: #f4f7fb; --sk-panel: #fff; --sk-panel-2: #eef3f9; --sk-border: #d5dde8;
+		--sk-text: #172b42; --sk-muted: #52657a; --sk-code: #f6f8fa;
+	}
+
+	/* Hero */
+	.sk-hero {
+		border-radius: 16px; padding: 28px 30px; margin-bottom: 22px;
+		background: linear-gradient(135deg, #10a37f 0%, #0b6e55 45%, #4338ca 100%);
+		color: #fff; box-shadow: 0 10px 30px rgba(0,0,0,.25); position: relative; overflow: hidden;
+	}
+	.sk-hero::after {
+		content: "⚡"; position: absolute; right: 24px; top: 6px; font-size: 120px; opacity: .12;
+	}
+	.sk-hero h1 { margin: 0 0 6px; font-size: 34px; font-weight: 800; color: #fff; }
+	.sk-hero p { margin: 0; max-width: 780px; font-size: 16px; opacity: .92; }
+	.sk-stats { display: flex; gap: 12px; margin-top: 16px; flex-wrap: wrap; }
+	.sk-stat { background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.22); border-radius: 10px; padding: 6px 14px; font-size: 14px; }
+	.sk-stat b { font-size: 18px; margin-right: 4px; }
+
+	/* Toolbar */
+	.sk-toolbar { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+		padding: 12px; margin-bottom: 20px; border-radius: 12px; background: var(--sk-panel); border: 1px solid var(--sk-border); }
+	.sk-search { flex: 1 1 260px; padding: 9px 14px; border-radius: 8px; border: 1px solid var(--sk-border);
+		background: var(--sk-code); color: var(--sk-text); font-size: 15px; outline: none; }
+	.sk-search:focus { border-color: var(--sk-accent); box-shadow: 0 0 0 3px rgba(16,163,127,.25); }
+	.sk-chip { padding: 6px 14px; border-radius: 999px; border: 1px solid var(--sk-border); background: transparent;
+		color: var(--sk-muted); cursor: pointer; font-size: 14px; transition: .15s; }
+	.sk-chip:hover { color: var(--sk-text); border-color: var(--sk-accent); }
+	.sk-chip.active { background: var(--sk-accent); border-color: var(--sk-accent); color: #fff; }
+
+	/* Sections */
+	.sk-section { margin-bottom: 30px; }
+	.sk-section > h2 { font-size: 22px; font-weight: 700; margin: 0 0 12px; display: flex; align-items: center; gap: 10px; color: var(--sk-text); }
+	.sk-section > h2 span.tag { font-size: 12px; font-weight: 600; padding: 2px 10px; border-radius: 999px; background: var(--sk-panel-2); color: var(--sk-muted); }
+	.sk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 14px; }
+
+	.sk-card { background: var(--sk-panel); border: 1px solid var(--sk-border); border-radius: 12px; padding: 16px 18px;
+		transition: transform .15s, border-color .15s, box-shadow .15s; display: flex; flex-direction: column; gap: 8px; }
+	.sk-card:hover { transform: translateY(-2px); border-color: var(--sk-accent); box-shadow: 0 8px 22px rgba(0,0,0,.18); }
+	.sk-card h3 { margin: 0; font-size: 17px; font-weight: 700; color: var(--sk-text); display: flex; align-items: center; gap: 8px; }
+	.sk-card h3 .ico { font-size: 20px; }
+	.sk-card p { margin: 0; font-size: 14px; color: var(--sk-muted); line-height: 1.5; }
+	.sk-card a.src { font-size: 13px; color: var(--sk-accent) !important; text-decoration: none; }
+	.sk-card a.src:hover { text-decoration: underline; }
+	.sk-badges { display: flex; gap: 6px; flex-wrap: wrap; }
+	.sk-badge { font-size: 11px; padding: 2px 8px; border-radius: 6px; background: var(--sk-panel-2); color: var(--sk-muted); border: 1px solid var(--sk-border); }
+	.sk-badge.official { color: #10a37f; border-color: #10a37f55; }
+	.sk-badge.community { color: #818cf8; border-color: #818cf855; }
+
+	/* Command rows */
+	.sk-cmd { display: flex; align-items: stretch; gap: 0; border: 1px solid var(--sk-border); border-radius: 8px; overflow: hidden; }
+	.sk-cmd code { flex: 1; padding: 8px 12px; font-size: 13.5px; background: var(--sk-code); color: var(--sk-text);
+		font-family: Consolas, "Cascadia Code", monospace; white-space: nowrap; overflow-x: auto; }
+	.sk-copy { border: 0; border-left: 1px solid var(--sk-border); background: var(--sk-panel-2); color: var(--sk-accent);
+		padding: 0 12px; cursor: pointer; font-size: 13px; font-weight: 600; min-width: 68px; }
+	.sk-copy:hover { background: var(--sk-accent); color: #fff; }
+	.sk-copy.done { background: var(--sk-accent); color: #fff; }
+
+	/* Steps & pre */
+	.sk-steps { list-style: none; counter-reset: s; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+	.sk-steps li { counter-increment: s; display: flex; gap: 12px; align-items: center; }
+	.sk-steps li::before { content: counter(s); flex: 0 0 28px; height: 28px; line-height: 28px; text-align: center; border-radius: 50%;
+		background: rgba(16,163,127,.15); color: var(--sk-accent); font-weight: 700; }
+	.sk-steps li .sk-cmd { flex: 1; }
+	.sk-pre { position: relative; }
+	.sk-pre pre { margin: 0; padding: 14px 16px; border-radius: 10px; background: var(--sk-code); color: var(--sk-text);
+		border: 1px solid var(--sk-border); font-size: 13.5px; font-family: Consolas, "Cascadia Code", monospace; white-space: pre; overflow-x: auto; }
+	.sk-pre .sk-copy { position: absolute; top: 8px; right: 8px; border: 1px solid var(--sk-border); border-radius: 6px; padding: 4px 10px; }
+
+	/* Table */
+	.sk-table { width: 100%; border-collapse: separate; border-spacing: 0; border: 1px solid var(--sk-border); border-radius: 12px; overflow: hidden; background: var(--sk-panel); }
+	.sk-table th, .sk-table td { padding: 10px 14px; border-bottom: 1px solid var(--sk-border); color: var(--sk-text) !important; font-size: 14px; vertical-align: top; }
+	.sk-table th { background: var(--sk-panel-2); font-weight: 700; }
+	.sk-table tr:last-child td { border-bottom: 0; }
+	.sk-table code { color: var(--sk-accent); background: transparent; font-size: 13px; }
+
+	.sk-tip { border-left: 4px solid var(--sk-accent-2); background: var(--sk-panel); border-radius: 8px; padding: 10px 14px; font-size: 14px; color: var(--sk-muted); }
+	.sk-tip b { color: var(--sk-text); }
+	.sk-empty { display: none; text-align: center; padding: 40px; color: var(--sk-muted); }
+	.hidden { display: none !important; }
+</style>
+</head>
+<body id="test">
+<script src="../../js/nav.js"></script>
+
+<div class="sk">
+
+	<!-- Hero -->
+	<header class="sk-hero">
+		<h1>AI Skills</h1>
+		<p>A skill is a folder with a <code style="color:#fff">SKILL.md</code> file: instructions, scripts and resources that an agent loads only when the task needs them. This page collects install commands, skill packs and a template for writing your own.</p>
+		<div class="sk-stats">
+			<div class="sk-stat"><b id="statCards">0</b>skills &amp; packs</div>
+			<div class="sk-stat"><b id="statCmds">0</b>copyable commands</div>
+		</div>
+	</header>
+
+	<!-- Toolbar -->
+	<div class="sk-toolbar">
+		<input id="skSearch" class="sk-search" type="search" placeholder="Search skills, commands, repos…  (press / to focus)">
+		<button class="sk-chip active" data-filter="all">All</button>
+		<button class="sk-chip" data-filter="basics">Basics</button>
+		<button class="sk-chip" data-filter="install">Install</button>
+		<button class="sk-chip" data-filter="official">Official</button>
+		<button class="sk-chip" data-filter="community">Community</button>
+		<button class="sk-chip" data-filter="mine">My Skills</button>
+		<button class="sk-chip" data-filter="create">Create</button>
+	</div>
+
+	<!-- Basics -->
+	<section class="sk-section" data-cat="basics">
+		<h2>📚 How skills work <span class="tag">Basics</span></h2>
+		<div class="sk-grid">
+			<div class="sk-card">
+				<h3><span class="ico">🧩</span>What is a skill?</h3>
+				<p>A folder with <b>SKILL.md</b> (YAML frontmatter + instructions) and optional scripts, templates and reference files. Only the <b>name</b> and <b>description</b> sit in context until the agent decides the skill is relevant, so you can install many without filling the context window.</p>
+			</div>
+			<div class="sk-card">
+				<h3><span class="ico">🎯</span>How it triggers</h3>
+				<p>The agent reads each skill's <b>description</b> and loads the full skill when your request matches. You can also call it directly by name, e.g. <code>/graphify</code>.</p>
+			</div>
+			<div class="sk-card">
+				<h3><span class="ico">🆚</span>Skill vs Plugin vs MCP</h3>
+				<p><b>Skill</b> = know-how (instructions + scripts). <b>MCP</b> = a live connection to a tool or API. <b>Plugin</b> = a bundle that can ship skills, commands, agents, hooks and MCP servers together.</p>
+			</div>
+		</div>
+		<br>
+		<table class="sk-table">
+			<tr><th>Scope</th><th>Location</th><th>Who sees it</th></tr>
+			<tr><td>Personal</td><td><code>~/.claude/skills/&lt;name&gt;/SKILL.md</code></td><td>You, in every project</td></tr>
+			<tr><td>Project</td><td><code>.claude/skills/&lt;name&gt;/SKILL.md</code></td><td>Anyone who clones the repo</td></tr>
+			<tr><td>Plugin</td><td>Installed through <code>/plugin install</code></td><td>Anyone who installs the plugin</td></tr>
+			<tr><td>Codex</td><td><code>~/.codex/skills/&lt;name&gt;/SKILL.md</code></td><td>Codex CLI</td></tr>
+			<tr><td>claude.ai / Desktop</td><td>Settings → Capabilities → Skills (upload a .zip)</td><td>Your account</td></tr>
+		</table>
+	</section>
+
+	<!-- Install -->
+	<section class="sk-section" data-cat="install">
+		<h2>⬇️ Install commands <span class="tag">Install</span></h2>
+		<div class="sk-grid">
+			<div class="sk-card">
+				<h3><span class="ico">🏪</span>Anthropic skills marketplace</h3>
+				<ol class="sk-steps">
+					<li><div class="sk-cmd"><code>/plugin marketplace add anthropics/skills</code><button class="sk-copy">Copy</button></div></li>
+					<li><div class="sk-cmd"><code>/plugin install document-skills@anthropic-agent-skills</code><button class="sk-copy">Copy</button></div></li>
+					<li><div class="sk-cmd"><code>/plugin install example-skills@anthropic-agent-skills</code><button class="sk-copy">Copy</button></div></li>
+					<li><div class="sk-cmd"><code>/reload-plugins</code><button class="sk-copy">Copy</button></div></li>
+				</ol>
+			</div>
+			<div class="sk-card">
+				<h3><span class="ico">📦</span>skills CLI (any agent)</h3>
+				<p>Installs skills from a GitHub repo into Claude Code, Codex, Cursor, Copilot and others.</p>
+				<div class="sk-cmd"><code>npx skills add &lt;owner/repo&gt;</code><button class="sk-copy">Copy</button></div>
+				<div class="sk-cmd"><code>npx skills add vercel-labs/agent-skills</code><button class="sk-copy">Copy</button></div>
+				<a class="src" href="https://skills.sh" target="_blank">skills.sh →</a>
+			</div>
+			<div class="sk-card">
+				<h3><span class="ico">🛠️</span>Manual install</h3>
+				<p>Clone or copy the skill folder into your skills directory, then restart the session.</p>
+				<div class="sk-cmd"><code>git clone &lt;repo-url&gt; ~/.claude/skills/&lt;name&gt;</code><button class="sk-copy">Copy</button></div>
+				<div class="sk-cmd"><code>Copy-Item -Recurse .\my-skill "$HOME\.claude\skills\"</code><button class="sk-copy">Copy</button></div>
+			</div>
+			<div class="sk-card">
+				<h3><span class="ico">🔎</span>Manage &amp; check</h3>
+				<div class="sk-cmd"><code>/skills</code><button class="sk-copy">Copy</button></div>
+				<div class="sk-cmd"><code>/plugin</code><button class="sk-copy">Copy</button></div>
+				<div class="sk-cmd"><code>ls ~/.claude/skills</code><button class="sk-copy">Copy</button></div>
+				<p>Or ask the agent: <i>"What skills do you have available?"</i></p>
+			</div>
+		</div>
+	</section>
+
+	<!-- Official -->
+	<section class="sk-section" data-cat="official">
+		<h2>🏛️ Official skills <span class="tag">anthropics/skills</span></h2>
+		<div class="sk-grid">
+			<div class="sk-card" data-tags="word document">
+				<h3><span class="ico">📝</span>docx</h3>
+				<p>Create, edit and read Word documents, including tracked changes, comments and templates.</p>
+				<div class="sk-badges"><span class="sk-badge official">official</span><span class="sk-badge">document-skills</span></div>
+			</div>
+			<div class="sk-card" data-tags="excel spreadsheet">
+				<h3><span class="ico">📊</span>xlsx</h3>
+				<p>Build and clean spreadsheets with formulas, formatting and charts. Also handles CSV/TSV.</p>
+				<div class="sk-badges"><span class="sk-badge official">official</span><span class="sk-badge">document-skills</span></div>
+			</div>
+			<div class="sk-card" data-tags="powerpoint slides deck">
+				<h3><span class="ico">📽️</span>pptx</h3>
+				<p>Generate and edit PowerPoint decks: layouts, templates and speaker notes.</p>
+				<div class="sk-badges"><span class="sk-badge official">official</span><span class="sk-badge">document-skills</span></div>
+			</div>
+			<div class="sk-card" data-tags="pdf forms ocr merge">
+				<h3><span class="ico">📄</span>pdf</h3>
+				<p>Extract text and tables, merge or split files, fill forms, add watermarks, OCR.</p>
+				<div class="sk-badges"><span class="sk-badge official">official</span><span class="sk-badge">document-skills</span></div>
+			</div>
+			<div class="sk-card" data-tags="create skill eval">
+				<h3><span class="ico">🧪</span>skill-creator</h3>
+				<p>Interviews you, writes a new SKILL.md, then runs evals and tunes the description so it triggers reliably.</p>
+				<div class="sk-badges"><span class="sk-badge official">official</span><span class="sk-badge">example-skills</span></div>
+			</div>
+			<div class="sk-card" data-tags="frontend design ui">
+				<h3><span class="ico">🎨</span>frontend-design</h3>
+				<p>Steers UI work away from generic "AI look" toward deliberate typography, color and layout.</p>
+				<div class="sk-badges"><span class="sk-badge official">official</span><span class="sk-badge">example-skills</span></div>
+			</div>
+			<div class="sk-card" data-tags="mcp server builder">
+				<h3><span class="ico">🔌</span>mcp-builder</h3>
+				<p>Guides building a good MCP server: tool design, schemas and testing.</p>
+				<div class="sk-badges"><span class="sk-badge official">official</span><span class="sk-badge">example-skills</span></div>
+			</div>
+			<div class="sk-card" data-tags="webapp testing playwright">
+				<h3><span class="ico">🧭</span>webapp-testing</h3>
+				<p>Tests local web apps with Playwright: screenshots, logs and UI checks.</p>
+				<div class="sk-badges"><span class="sk-badge official">official</span><span class="sk-badge">example-skills</span></div>
+			</div>
+		</div>
+		<br>
+		<div class="sk-cmd"><code>https://github.com/anthropics/skills</code><button class="sk-copy">Copy</button></div>
+	</section>
+
+	<!-- Community -->
+	<section class="sk-section" data-cat="community">
+		<h2>🌍 Community skill packs <span class="tag">Community</span></h2>
+		<div class="sk-grid">
+			<div class="sk-card" data-tags="tdd debugging review grill">
+				<h3><span class="ico">🧠</span>mattpocock/skills</h3>
+				<p>Engineering workflows: tdd, diagnosing-bugs, code-review, grilling, prototype, domain-modeling, writing-for-agents.</p>
+				<div class="sk-cmd"><code>/plugin marketplace add mattpocock/skills</code><button class="sk-copy">Copy</button></div>
+				<div class="sk-badges"><span class="sk-badge community">community</span></div>
+			</div>
+			<div class="sk-card" data-tags="ui ux design palette fonts">
+				<h3><span class="ico">🖌️</span>ui-ux-pro-max</h3>
+				<p>UI/UX design reference: styles, palettes, font pairings, UX guidelines and stack-specific rules.</p>
+				<div class="sk-cmd"><code>npx skills add nextlevelbuilder/ui-ux-pro-max-skill</code><button class="sk-copy">Copy</button></div>
+				<div class="sk-badges"><span class="sk-badge community">community</span></div>
+			</div>
+			<div class="sk-card" data-tags="superpowers brainstorm plan">
+				<h3><span class="ico">🦸</span>obra/superpowers</h3>
+				<p>Brainstorm → plan → execute workflow skills, plus TDD and systematic debugging.</p>
+				<div class="sk-cmd"><code>/plugin marketplace add obra/superpowers-marketplace</code><button class="sk-copy">Copy</button></div>
+				<div class="sk-badges"><span class="sk-badge community">community</span></div>
+			</div>
+			<div class="sk-card" data-tags="react nextjs vercel">
+				<h3><span class="ico">▲</span>vercel-labs/agent-skills</h3>
+				<p>React and Next.js best practices, web design guidelines and deployment skills.</p>
+				<div class="sk-cmd"><code>npx skills add vercel-labs/agent-skills</code><button class="sk-copy">Copy</button></div>
+				<div class="sk-badges"><span class="sk-badge community">community</span></div>
+			</div>
+			<div class="sk-card" data-tags="awesome list directory">
+				<h3><span class="ico">⭐</span>Awesome lists</h3>
+				<p>Curated directories for finding more skills.</p>
+				<a class="src" href="https://github.com/travisvn/awesome-claude-skills" target="_blank">travisvn/awesome-claude-skills →</a>
+				<a class="src" href="https://github.com/ComposioHQ/awesome-claude-skills" target="_blank">ComposioHQ/awesome-claude-skills →</a>
+				<a class="src" href="https://skills.sh" target="_blank">skills.sh directory →</a>
+				<div class="sk-badges"><span class="sk-badge community">community</span></div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Mine -->
+	<section class="sk-section" data-cat="mine">
+		<h2>⭐ My installed skills <span class="tag">My Skills</span></h2>
+		<div class="sk-grid">
+			<div class="sk-card" data-tags="graph knowledge codebase">
+				<h3><span class="ico">🕸️</span>graphify</h3>
+				<p>Turns code, docs, papers or images into a knowledge graph with clusters, HTML and JSON output.</p>
+				<div class="sk-cmd"><code>/graphify</code><button class="sk-copy">Copy</button></div>
+			</div>
+			<div class="sk-card" data-tags="tanmiah word arabic brd">
+				<h3><span class="ico">🟢</span>tanmiah-word</h3>
+				<p>Tanmiah-branded Arabic RTL Word content: BRDs, permissions documents, technical specs and meeting minutes.</p>
+				<div class="sk-cmd"><code>/tanmiah-word</code><button class="sk-copy">Copy</button></div>
+			</div>
+			<div class="sk-card" data-tags="ui ux design">
+				<h3><span class="ico">🖌️</span>ui-ux-pro-max</h3>
+				<p>Design guidance when building or reviewing interfaces.</p>
+				<div class="sk-cmd"><code>/ui-ux-pro-max</code><button class="sk-copy">Copy</button></div>
+			</div>
+			<div class="sk-card" data-tags="tdd test">
+				<h3><span class="ico">✅</span>mattpocock: tdd / diagnosing-bugs</h3>
+				<p>Red-green-refactor loop and a structured loop for hard bugs.</p>
+				<div class="sk-cmd"><code>/tdd</code><button class="sk-copy">Copy</button></div>
+				<div class="sk-cmd"><code>/diagnosing-bugs</code><button class="sk-copy">Copy</button></div>
+			</div>
+			<div class="sk-card" data-tags="review simplify security">
+				<h3><span class="ico">🔍</span>Built-in review skills</h3>
+				<p>Bug review, cleanup pass and security review of the current changes.</p>
+				<div class="sk-cmd"><code>/code-review</code><button class="sk-copy">Copy</button></div>
+				<div class="sk-cmd"><code>/simplify</code><button class="sk-copy">Copy</button></div>
+				<div class="sk-cmd"><code>/security-review</code><button class="sk-copy">Copy</button></div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Create -->
+	<section class="sk-section" data-cat="create">
+		<h2>✍️ Create your own skill <span class="tag">Create</span></h2>
+		<div class="sk-grid" style="grid-template-columns: 1fr 1fr;">
+			<div class="sk-card" data-tags="template skill.md frontmatter">
+				<h3><span class="ico">📄</span>SKILL.md template</h3>
+				<div class="sk-pre"><button class="sk-copy">Copy</button><pre>---
+name: my-skill
+description: What it does AND when to use it.
+  Use when the user asks to X, mentions Y, or works with Z files.
+---
+
+# My Skill
+
+## When to use
+- Trigger situations, in plain words
+
+## Steps
+1. First do this
+2. Then run `scripts/helper.py &lt;input&gt;`
+3. Check the result against checklist.md
+
+## Rules
+- Always ...
+- Never ...
+
+## Resources
+- reference.md : load only when you need details
+- scripts/helper.py : deterministic work</pre></div>
+			</div>
+			<div class="sk-card" data-tags="folder structure">
+				<h3><span class="ico">🗂️</span>Folder layout</h3>
+				<div class="sk-pre"><button class="sk-copy">Copy</button><pre>~/.claude/skills/my-skill/
+├── SKILL.md          # required
+├── reference.md      # optional, loaded on demand
+├── checklist.md
+├── templates/
+│   └── report.html
+└── scripts/
+    └── helper.py</pre></div>
+				<h3 style="margin-top:8px"><span class="ico">⚡</span>Quick start</h3>
+				<div class="sk-cmd"><code>New-Item -ItemType Directory -Force "$HOME\.claude\skills\my-skill"</code><button class="sk-copy">Copy</button></div>
+				<div class="sk-cmd"><code>/skill-creator</code><button class="sk-copy">Copy</button></div>
+			</div>
+		</div>
+		<br>
+		<div class="sk-grid">
+			<div class="sk-tip"><b>Description is the trigger.</b> Say what it does and when to use it, with words a user would actually type.</div>
+			<div class="sk-tip"><b>Keep SKILL.md short.</b> Put long references in separate files the skill points to; they load only when needed.</div>
+			<div class="sk-tip"><b>Scripts for exact work.</b> Parsing, converting and validating are more reliable as scripts than as prose.</div>
+			<div class="sk-tip"><b>Test it.</b> Try prompts that should and should not trigger it, then adjust the description.</div>
+			<div class="sk-tip"><b>Name rules.</b> lowercase, numbers and hyphens only; the folder name should match <code>name</code>.</div>
+			<div class="sk-tip"><b>Security.</b> Only install skills from sources you trust: a skill can run scripts on your machine.</div>
+		</div>
+	</section>
+
+	<div class="sk-empty" id="skEmpty">No matches. Try another search.</div>
+</div>
+
+<script>
+(function () {
+	// Copy buttons
+	document.querySelectorAll('.sk-copy').forEach(function (btn) {
+		btn.addEventListener('click', function () {
+			var host = btn.closest('.sk-cmd') || btn.closest('.sk-pre');
+			var el = host.querySelector('code, pre');
+			navigator.clipboard.writeText(el.textContent).then(function () {
+				btn.textContent = 'Copied!'; btn.classList.add('done');
+				setTimeout(function () { btn.textContent = 'Copy'; btn.classList.remove('done'); }, 1200);
+			});
+		});
+	});
+
+	// Stats
+	document.getElementById('statCards').textContent = document.querySelectorAll('.sk-section[data-cat="official"] .sk-card, .sk-section[data-cat="community"] .sk-card, .sk-section[data-cat="mine"] .sk-card').length;
+	document.getElementById('statCmds').textContent = document.querySelectorAll('.sk-copy').length;
+
+	// Filter + search
+	var search = document.getElementById('skSearch');
+	var chips = document.querySelectorAll('.sk-chip');
+	var sections = document.querySelectorAll('.sk-section');
+	var current = 'all';
+
+	function apply() {
+		var q = search.value.trim().toLowerCase();
+		var anyVisible = false;
+		sections.forEach(function (sec) {
+			var catOk = current === 'all' || sec.dataset.cat === current;
+			var visibleInSec = 0;
+			sec.querySelectorAll('.sk-card, .sk-tip').forEach(function (card) {
+				var text = (card.textContent + ' ' + (card.dataset.tags || '')).toLowerCase();
+				var show = !q || text.indexOf(q) !== -1;
+				card.classList.toggle('hidden', !show);
+				if (show) visibleInSec++;
+			});
+			var table = sec.querySelector('.sk-table');
+			if (table) {
+				var tShow = !q || table.textContent.toLowerCase().indexOf(q) !== -1;
+				table.classList.toggle('hidden', !tShow);
+				if (tShow) visibleInSec++;
+			}
+			var show = catOk && visibleInSec > 0;
+			sec.classList.toggle('hidden', !show);
+			if (show) anyVisible = true;
+		});
+		document.getElementById('skEmpty').style.display = anyVisible ? 'none' : 'block';
+	}
+
+	chips.forEach(function (chip) {
+		chip.addEventListener('click', function () {
+			chips.forEach(function (c) { c.classList.remove('active'); });
+			chip.classList.add('active');
+			current = chip.dataset.filter;
+			apply();
+		});
+	});
+	search.addEventListener('input', apply);
+	document.addEventListener('keydown', function (e) {
+		if (e.key === '/' && document.activeElement !== search) { e.preventDefault(); search.focus(); }
+		if (e.key === 'Escape') { search.value = ''; apply(); }
+	});
+})();
+</script>
+</body>
+</html>

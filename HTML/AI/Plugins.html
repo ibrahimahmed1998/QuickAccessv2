@@ -4,13 +4,20 @@
 <style>
 	body#test { zoom: 0.8; }
 	.plugins { max-width: 900px; margin: 30px auto; padding: 0 15px; }
-	.plugin-card { background: #fff; border: 1px solid #e1e4e8; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,.07); overflow: hidden; }
+	.plugin-card { background: #fff; border: 1px solid #e1e4e8; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,.07); overflow: hidden; margin-bottom: 24px; }
 	.plugin-card h2 { margin: 0; padding: 14px 20px; font-size: 22px; color: #fff; background: linear-gradient(135deg, #10a37f, #0b6e55); }
+	.plugin-card.crm h2 { background: linear-gradient(135deg, #0078d4, #002050); }
+	.plugin-card.dev h2 { background: linear-gradient(135deg, #7c3aed, #4c1d95); }
+	.plugin-card.fe h2 { background: linear-gradient(135deg, #f59e0b, #b45309); }
+	.plugin-card.int h2 { background: linear-gradient(135deg, #374151, #111827); }
+	.plugin-card .note { margin: 0; padding: 8px 20px 0; color: #6b7280; font-size: 14px; direction: ltr; text-align: left; }
 	.plugin-card ol { list-style: none; counter-reset: step; margin: 0; padding: 10px 20px; }
 	.plugin-card li { counter-increment: step; display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid #eef0f2; direction: ltr; text-align: left; }
 	.plugin-card li:last-child { border-bottom: 0; }
 	.plugin-card li::before { content: counter(step); flex: 0 0 28px; height: 28px; line-height: 28px; text-align: center; border-radius: 50%; background: #e6f6f1; color: #0b6e55; font-weight: 700; }
-	.plugin-card code { flex: 1; padding: 8px 12px; font-size: 15px; color: #1f2937; background: #f6f8fa; border: 1px solid #e1e4e8; border-radius: 6px; }
+	.plugin-card .cmd { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+	.plugin-card code { padding: 8px 12px; font-size: 15px; color: #1f2937; background: #f6f8fa; border: 1px solid #e1e4e8; border-radius: 6px; }
+	.plugin-card .desc { font-size: 13px; color: #6b7280; padding-left: 4px; }
 	.plugin-card button { padding: 5px 12px; border: 1px solid #10a37f; border-radius: 6px; background: #fff; color: #10a37f; cursor: pointer; }
 	.plugin-card button:hover { background: #10a37f; color: #fff; }
 </style>
@@ -20,16 +27,84 @@
 	<div class="plugin-card">
 		<h2>#codex Plugins</h2>
 		<ol>
-			<li><code>/plugin marketplace add openai/codex-plugin-cc</code><button onclick="copyCmd(this)">Copy</button></li>
-			<li><code>/plugin install codex@openai-codex</code><button onclick="copyCmd(this)">Copy</button></li>
-			<li><code>/reload-plugins</code><button onclick="copyCmd(this)">Copy</button></li>
-			<li><code>/codex:setup</code><button onclick="copyCmd(this)">Copy</button></li>
+			<li><div class="cmd"><code>/plugin marketplace add openai/codex-plugin-cc</code></div><button onclick="copyCmd(this)">Copy</button></li>
+			<li><div class="cmd"><code>/plugin install codex@openai-codex</code></div><button onclick="copyCmd(this)">Copy</button></li>
+			<li><div class="cmd"><code>/reload-plugins</code></div><button onclick="copyCmd(this)">Copy</button></li>
+			<li><div class="cmd"><code>/codex:setup</code></div><button onclick="copyCmd(this)">Copy</button></li>
+		</ol>
+	</div>
+
+	<div class="plugin-card">
+		<h2>#Official Marketplace (setup)</h2>
+		<p class="note">Usually added by default. Run the first line only if <code>@claude-plugins-official</code> installs fail.</p>
+		<ol>
+			<li><div class="cmd"><code>/plugin marketplace add anthropics/claude-plugins-official</code><span class="desc">Anthropic-curated plugin directory</span></div><button onclick="copyCmd(this)">Copy</button></li>
+			<li><div class="cmd"><code>/plugin marketplace update claude-plugins-official</code><span class="desc">Refresh the plugin list</span></div><button onclick="copyCmd(this)">Copy</button></li>
+			<li><div class="cmd"><code>/plugin</code><span class="desc">Browse / enable / disable installed plugins</span></div><button onclick="copyCmd(this)">Copy</button></li>
+		</ol>
+	</div>
+
+	<div class="plugin-card crm">
+		<h2>#Dynamics 365 / Dataverse / Power Platform</h2>
+		<p class="note">After installing Dataverse, ask Claude "Connect to Dataverse" — it installs the CLI, handles auth and registers the MCP server.</p>
+		<ol>
+			<li><div class="cmd"><code>/plugin install dataverse@claude-plugins-official</code><span class="desc">Microsoft Dataverse skills + MCP: tables, columns, queries, solutions, data</span></div><button onclick="copyCmd(this)">Copy</button></li>
+			<li><div class="cmd"><code>/plugin install microsoft-docs@claude-plugins-official</code><span class="desc">Official Microsoft Learn docs, API refs &amp; samples (Dataverse SDK, .NET, Azure)</span></div><button onclick="copyCmd(this)">Copy</button></li>
+			<li><div class="cmd"><code>/plugin marketplace add microsoft/power-platform-skills</code><span class="desc">Microsoft's Power Platform marketplace (needed for the lines below)</span></div><button onclick="copyCmd(this)">Copy</button></li>
+			<li><div class="cmd"><code>/plugin install model-apps@power-platform-skills</code><span class="desc">Model-driven apps: forms, views, sitemap, apps</span></div><button onclick="copyCmd(this)">Copy</button></li>
+			<li><div class="cmd"><code>/plugin install pcf@power-platform-skills</code><span class="desc">PCF code components (TypeScript / React controls)</span></div><button onclick="copyCmd(this)">Copy</button></li>
+			<li><div class="cmd"><code>/plugin install power-pages@power-platform-skills</code><span class="desc">Power Pages portals (web templates, Liquid, Web API)</span></div><button onclick="copyCmd(this)">Copy</button></li>
+			<li><div class="cmd"><code>/plugin install power-automate@power-platform-skills</code><span class="desc">Power Automate cloud flows</span></div><button onclick="copyCmd(this)">Copy</button></li>
+			<li><div class="cmd"><code>/plugin install canvas-apps@power-platform-skills</code><span class="desc">Canvas apps (Power Fx)</span></div><button onclick="copyCmd(this)">Copy</button></li>
+			<li><div class="cmd"><code>/plugin install code-apps-preview@power-platform-skills</code><span class="desc">Power Apps code apps (React/Vite hosted in Power Platform) — preview</span></div><button onclick="copyCmd(this)">Copy</button></li>
+			<li><div class="cmd"><code>/plugin install csharp-lsp@claude-plugins-official</code><span class="desc">C# language server — plugins, custom workflow activities, Azure Functions</span></div><button onclick="copyCmd(this)">Copy</button></li>
+		</ol>
+	</div>
+
+	<div class="plugin-card dev">
+		<h2>#Dev Workflow &amp; Code Quality</h2>
+		<ol>
+			<li><div class="cmd"><code>/plugin install feature-dev@claude-plugins-official</code><span class="desc">Guided feature workflow: explore → architect → implement → review agents</span></div><button onclick="copyCmd(this)">Copy</button></li>
+			<li><div class="cmd"><code>/plugin install code-review@claude-plugins-official</code><span class="desc">Multi-agent PR review with confidence scoring</span></div><button onclick="copyCmd(this)">Copy</button></li>
+			<li><div class="cmd"><code>/plugin install pr-review-toolkit@claude-plugins-official</code><span class="desc">Review agents for tests, error handling, types, comments</span></div><button onclick="copyCmd(this)">Copy</button></li>
+			<li><div class="cmd"><code>/plugin install code-simplifier@claude-plugins-official</code><span class="desc">Refactors code for clarity without changing behavior</span></div><button onclick="copyCmd(this)">Copy</button></li>
+			<li><div class="cmd"><code>/plugin install commit-commands@claude-plugins-official</code><span class="desc">/commit, /commit-push-pr shortcuts</span></div><button onclick="copyCmd(this)">Copy</button></li>
+			<li><div class="cmd"><code>/plugin install security-guidance@claude-plugins-official</code><span class="desc">Security warnings on edits (XSS, injection, secrets)</span></div><button onclick="copyCmd(this)">Copy</button></li>
+			<li><div class="cmd"><code>/plugin install superpowers@claude-plugins-official</code><span class="desc">Brainstorm → plan → TDD → subagent-driven development</span></div><button onclick="copyCmd(this)">Copy</button></li>
+			<li><div class="cmd"><code>/plugin install context7@claude-plugins-official</code><span class="desc">Up-to-date library docs (React, Next.js, EF Core…) instead of stale memory</span></div><button onclick="copyCmd(this)">Copy</button></li>
+			<li><div class="cmd"><code>/plugin install serena@claude-plugins-official</code><span class="desc">Semantic code navigation &amp; refactoring for large codebases</span></div><button onclick="copyCmd(this)">Copy</button></li>
+			<li><div class="cmd"><code>/plugin install typescript-lsp@claude-plugins-official</code><span class="desc">TS/JS language server — web resources, PCF, React, Node</span></div><button onclick="copyCmd(this)">Copy</button></li>
+			<li><div class="cmd"><code>/plugin install claude-md-management@claude-plugins-official</code><span class="desc">Audit &amp; improve CLAUDE.md files</span></div><button onclick="copyCmd(this)">Copy</button></li>
+			<li><div class="cmd"><code>/plugin install hookify@claude-plugins-official</code><span class="desc">Create hooks that block unwanted behaviors</span></div><button onclick="copyCmd(this)">Copy</button></li>
+		</ol>
+	</div>
+
+	<div class="plugin-card fe">
+		<h2>#Frontend &amp; Testing</h2>
+		<ol>
+			<li><div class="cmd"><code>/plugin install frontend-design@claude-plugins-official</code><span class="desc">Production-grade, non-generic UI design</span></div><button onclick="copyCmd(this)">Copy</button></li>
+			<li><div class="cmd"><code>/plugin install playwright@claude-plugins-official</code><span class="desc">Browser automation &amp; E2E tests (also works on D365 UI)</span></div><button onclick="copyCmd(this)">Copy</button></li>
+			<li><div class="cmd"><code>/plugin install chrome-devtools-mcp@claude-plugins-official</code><span class="desc">Inspect live Chrome: console, network, performance traces</span></div><button onclick="copyCmd(this)">Copy</button></li>
+			<li><div class="cmd"><code>/plugin install figma@claude-plugins-official</code><span class="desc">Read Figma designs → components</span></div><button onclick="copyCmd(this)">Copy</button></li>
+		</ol>
+	</div>
+
+	<div class="plugin-card int">
+		<h2>#Cloud, Data &amp; Integrations</h2>
+		<ol>
+			<li><div class="cmd"><code>/plugin install azure@claude-plugins-official</code><span class="desc">Azure MCP server + skills (Functions, App Service, Service Bus, Key Vault)</span></div><button onclick="copyCmd(this)">Copy</button></li>
+			<li><div class="cmd"><code>/plugin install azure-sql-developer@claude-plugins-official</code><span class="desc">Azure SQL / SQL Server development skills</span></div><button onclick="copyCmd(this)">Copy</button></li>
+			<li><div class="cmd"><code>/plugin install github@claude-plugins-official</code><span class="desc">Issues, PRs, Actions via the official GitHub MCP</span></div><button onclick="copyCmd(this)">Copy</button></li>
+			<li><div class="cmd"><code>/plugin install atlassian@claude-plugins-official</code><span class="desc">Jira &amp; Confluence</span></div><button onclick="copyCmd(this)">Copy</button></li>
+			<li><div class="cmd"><code>/plugin install sentry@claude-plugins-official</code><span class="desc">Error reports &amp; stack-trace analysis</span></div><button onclick="copyCmd(this)">Copy</button></li>
+			<li><div class="cmd"><code>/plugin install mongodb@claude-plugins-official</code><span class="desc">MongoDB MCP + skills</span></div><button onclick="copyCmd(this)">Copy</button></li>
+			<li><div class="cmd"><code>/plugin install prisma@claude-plugins-official</code><span class="desc">Prisma / Postgres schema &amp; migrations</span></div><button onclick="copyCmd(this)">Copy</button></li>
 		</ol>
 	</div>
 </div>
 <script>
 	function copyCmd(btn) {
-		navigator.clipboard.writeText(btn.previousElementSibling.textContent);
+		navigator.clipboard.writeText(btn.parentElement.querySelector("code").textContent);
 		btn.textContent = "Copied!";
 		setTimeout(function () { btn.textContent = "Copy"; }, 1200);
 	}
