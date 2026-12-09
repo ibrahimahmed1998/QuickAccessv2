@@ -84,6 +84,7 @@ const div1 = create_e(nav, "div", "container px-4", null, { name:"id" , val:"div
  const a = create_e(div1, "a", "navbar-brand", null, { name: "href", val: "https://www.linkedin.com" }); 
  const yu = create_e(div1, "a", "navbar-brand", null, { name: "href", val: "https://www.youtube.com/feed/subscriptions" });
  const AI = create_e(div1, "a", "navbar-brand", null, { name: "href", val: "AI.html" });
+ const page2 = create_e(div1, "a", "navbar-brand", null, { name: "href", val: "2.html" });
  const CS = create_e(div1, "a", "navbar-brand", null, { name: "href", val: "CS/CS.html" });
  const More = create_e(div1, "a", "navbar-brand", null, { name: "href", val: "More.html" });
  const Local = create_e(div1, "a", "navbar-brand", null, { name: "href", val: "Local.html" }); 
@@ -98,6 +99,7 @@ const div1 = create_e(nav, "div", "container px-4", null, { name:"id" , val:"div
 create_e(a,"b", "imgheader", "Linkedin", {name:"src",val:"../IMG/in.png"}), 
 create_e(yu,"b", "imgheader", "Youtube", {name:"src",val:"../IMG/youbtube.png"}),
 create_e(AI,"b", "imgheader", "AI", {name:"src",val:"../IMG/youbtube.png"}),
+create_e(page2,"b", "imgheader", "2", {name:"src",val:"../IMG/youbtube.png"}),
 create_e(CS,"b", "imgheader", "CS", {name:"src",val:"../IMG/youbtube.png"}),
 create_e(More,"b", "imgheader", "More", {name:"src",val:"../IMG/youbtube.png"}),
 create_e(Local,"b", "imgheader", "Local", {name:"src",val:"../IMG/youbtube.png"}), 

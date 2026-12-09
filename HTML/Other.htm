@@ -1,403 +1,570 @@
-<html xmlns:v="urn:schemas-microsoft-com:vml"
-xmlns:o="urn:schemas-microsoft-com:office:office"
-xmlns:x="urn:schemas-microsoft-com:office:excel"
-xmlns="http://www.w3.org/TR/REC-html40">
-
-<head>
-<meta name="Excel Workbook Frameset">
-<meta http-equiv=Content-Type content="text/html; charset=windows-1252">
-<meta name=ProgId content=Excel.Sheet>
-<meta name=Generator content="Microsoft Excel 15">
-<link rel=File-List href="Other_files/filelist.xml">
-<![if !supportTabStrip]>
-<link id="shLink" href="Other_files/sheet001.htm">
-<link id="shLink" href="Other_files/sheet002.htm">
-<link id="shLink" href="Other_files/sheet003.htm">
-<link id="shLink" href="Other_files/sheet004.htm">
-<link id="shLink" href="Other_files/sheet005.htm">
-<link id="shLink" href="Other_files/sheet006.htm">
-<link id="shLink" href="Other_files/sheet007.htm">
-<link id="shLink" href="Other_files/sheet008.htm">
-<link id="shLink" href="Other_files/sheet009.htm">
-<link id="shLink" href="Other_files/sheet010.htm">
-<link id="shLink" href="Other_files/sheet011.htm">
-<link id="shLink" href="Other_files/sheet012.htm">
-<link id="shLink" href="Other_files/sheet013.htm">
-<link id="shLink" href="Other_files/sheet014.htm">
-
-<link id="shLink">
-
-<script language="JavaScript">
-<!--
- var c_lTabs=14;
-
- var c_rgszSh=new Array(c_lTabs);
- c_rgszSh[0] = "0";
- c_rgszSh[1] = "Marketing";
- c_rgszSh[2] = "Repair";
- c_rgszSh[3] = "$$";
- c_rgszSh[4] = "Food";
- c_rgszSh[5] = "Freelaning";
- c_rgszSh[6] = "Advise";
- c_rgszSh[7] = "Clothes";
- c_rgszSh[8] = "Sports";
- c_rgszSh[9] = "Home";
- c_rgszSh[10] = "Law";
- c_rgszSh[11] = "Jobs";
- c_rgszSh[12] = "Post";
- c_rgszSh[13] = "Search";
-
-
-
- var c_rgszClr=new Array(8);
- c_rgszClr[0]="window";
- c_rgszClr[1]="buttonface";
- c_rgszClr[2]="windowframe";
- c_rgszClr[3]="windowtext";
- c_rgszClr[4]="threedlightshadow";
- c_rgszClr[5]="threedhighlight";
- c_rgszClr[6]="threeddarkshadow";
- c_rgszClr[7]="threedshadow";
-
- var g_iShCur;
- var g_rglTabX=new Array(c_lTabs);
-
-function fnGetIEVer()
-{
- var ua=window.navigator.userAgent
- var msie=ua.indexOf("MSIE")
- if (msie>0 && window.navigator.platform=="Win32")
-  return parseInt(ua.substring(msie+5,ua.indexOf(".", msie)));
- else
-  return 0;
+<!DOCTYPE html>
+<html lang="en">
+<head id="head">
+<meta charset="UTF-8">
+<title>Other</title>
+<link rel="icon" href="../css/icon1.jpg" type="image/x-icon">
+<link rel="stylesheet" type="text/css" href="../css/css/bootstrap.min.css" />
+<link rel="stylesheet" type="text/css" href="../css/new2.css" />
+<style>
+body#test {
+    zoom: 0.8;
 }
-
-function fnBuildFrameset()
-{
- var szHTML="<frameset rows=\"*,18\" border=0 width=0 frameborder=no framespacing=0>"+
-  "<frame src=\""+document.all.item("shLink")[0].href+"\" name=\"frSheet\" noresize>"+
-  "<frameset cols=\"54,*\" border=0 width=0 frameborder=no framespacing=0>"+
-  "<frame src=\"\" name=\"frScroll\" marginwidth=0 marginheight=0 scrolling=no>"+
-  "<frame src=\"\" name=\"frTabs\" marginwidth=0 marginheight=0 scrolling=no>"+
-  "</frameset></frameset><plaintext>";
-
- with (document) {
-  open("text/html","replace");
-  write(szHTML);
-  close();
- }
-
- fnBuildTabStrip();
+.other-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 14px 18px;
+    background: #0b1628;
+    border-bottom: 1px solid #233b5d;
+    position: sticky;
+    top: 0;
+    z-index: 100;
 }
-
-function fnBuildTabStrip()
-{
- var szHTML=
-  "<html><head><style>.clScroll {font:8pt Courier New;color:"+c_rgszClr[6]+";cursor:default;line-height:10pt;}"+
-  ".clScroll2 {font:10pt Arial;color:"+c_rgszClr[6]+";cursor:default;line-height:11pt;}</style></head>"+
-  "<body onclick=\"event.returnValue=false;\" ondragstart=\"event.returnValue=false;\" onselectstart=\"event.returnValue=false;\" bgcolor="+c_rgszClr[4]+" topmargin=0 leftmargin=0><table cellpadding=0 cellspacing=0 width=100%>"+
-  "<tr><td colspan=6 height=1 bgcolor="+c_rgszClr[2]+"></td></tr>"+
-  "<tr><td style=\"font:1pt\">&nbsp;<td>"+
-  "<td valign=top id=tdScroll class=\"clScroll\" onclick=\"parent.fnFastScrollTabs(0);\" onmouseover=\"parent.fnMouseOverScroll(0);\" onmouseout=\"parent.fnMouseOutScroll(0);\"><a>&#171;</a></td>"+
-  "<td valign=top id=tdScroll class=\"clScroll2\" onclick=\"parent.fnScrollTabs(0);\" ondblclick=\"parent.fnScrollTabs(0);\" onmouseover=\"parent.fnMouseOverScroll(1);\" onmouseout=\"parent.fnMouseOutScroll(1);\"><a>&lt</a></td>"+
-  "<td valign=top id=tdScroll class=\"clScroll2\" onclick=\"parent.fnScrollTabs(1);\" ondblclick=\"parent.fnScrollTabs(1);\" onmouseover=\"parent.fnMouseOverScroll(2);\" onmouseout=\"parent.fnMouseOutScroll(2);\"><a>&gt</a></td>"+
-  "<td valign=top id=tdScroll class=\"clScroll\" onclick=\"parent.fnFastScrollTabs(1);\" onmouseover=\"parent.fnMouseOverScroll(3);\" onmouseout=\"parent.fnMouseOutScroll(3);\"><a>&#187;</a></td>"+
-  "<td style=\"font:1pt\">&nbsp;<td></tr></table></body></html>";
-
- with (frames['frScroll'].document) {
-  open("text/html","replace");
-  write(szHTML);
-  close();
- }
-
- szHTML =
-  "<html><head>"+
-  "<style>A:link,A:visited,A:active {text-decoration:none;"+"color:"+c_rgszClr[3]+";}"+
-  ".clTab {cursor:hand;background:"+c_rgszClr[1]+";font:9pt Arial;padding-left:3px;padding-right:3px;text-align:center;}"+
-  ".clBorder {background:"+c_rgszClr[2]+";font:1pt;}"+
-  "</style></head><body onload=\"parent.fnInit();\" onselectstart=\"event.returnValue=false;\" ondragstart=\"event.returnValue=false;\" bgcolor="+c_rgszClr[4]+
-  " topmargin=0 leftmargin=0><table id=tbTabs cellpadding=0 cellspacing=0>";
-
- var iCellCount=(c_lTabs+1)*2;
-
- var i;
- for (i=0;i<iCellCount;i+=2)
-  szHTML+="<col width=1><col>";
-
- var iRow;
- for (iRow=0;iRow<6;iRow++) {
-
-  szHTML+="<tr>";
-
-  if (iRow==5)
-   szHTML+="<td colspan="+iCellCount+"></td>";
-  else {
-   if (iRow==0) {
-    for(i=0;i<iCellCount;i++)
-     szHTML+="<td height=1 class=\"clBorder\"></td>";
-   } else if (iRow==1) {
-    for(i=0;i<c_lTabs;i++) {
-     szHTML+="<td height=1 nowrap class=\"clBorder\">&nbsp;</td>";
-     szHTML+=
-      "<td id=tdTab height=1 nowrap class=\"clTab\" onmouseover=\"parent.fnMouseOverTab("+i+");\" onmouseout=\"parent.fnMouseOutTab("+i+");\">"+
-      "<a href=\""+document.all.item("shLink")[i].href+"\" target=\"frSheet\" id=aTab>&nbsp;"+c_rgszSh[i]+"&nbsp;</a></td>";
-    }
-    szHTML+="<td id=tdTab height=1 nowrap class=\"clBorder\"><a id=aTab>&nbsp;</a></td><td width=100%></td>";
-   } else if (iRow==2) {
-    for (i=0;i<c_lTabs;i++)
-     szHTML+="<td height=1></td><td height=1 class=\"clBorder\"></td>";
-    szHTML+="<td height=1></td><td height=1></td>";
-   } else if (iRow==3) {
-    for (i=0;i<iCellCount;i++)
-     szHTML+="<td height=1></td>";
-   } else if (iRow==4) {
-    for (i=0;i<c_lTabs;i++)
-     szHTML+="<td height=1 width=1></td><td height=1></td>";
-    szHTML+="<td height=1 width=1></td><td></td>";
-   }
-  }
-  szHTML+="</tr>";
- }
-
- szHTML+="</table></body></html>";
- with (frames['frTabs'].document) {
-  open("text/html","replace");
-  charset=document.charset;
-  write(szHTML);
-  close();
- }
+.other-tab {
+    background: #10243e;
+    color: #e4ebf3;
+    border: 1px solid #2b4870;
+    border-radius: 6px;
+    padding: 6px 14px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
 }
-
-function fnInit()
-{
- g_rglTabX[0]=0;
- var i;
- for (i=1;i<=c_lTabs;i++)
-  with (frames['frTabs'].document.all.tbTabs.rows[1].cells[fnTabToCol(i-1)])
-   g_rglTabX[i]=offsetLeft+offsetWidth-6;
+.other-tab:hover {
+    background: #1b385e;
+    border-color: #65b9ff;
+    color: #fff;
 }
-
-function fnTabToCol(iTab)
-{
- return 2*iTab+1;
+.other-tab.active {
+    background: #23B5D3;
+    border-color: #23B5D3;
+    color: #061321;
 }
-
-function fnNextTab(fDir)
-{
- var iNextTab=-1;
- var i;
-
- with (frames['frTabs'].document.body) {
-  if (fDir==0) {
-   if (scrollLeft>0) {
-    for (i=0;i<c_lTabs&&g_rglTabX[i]<scrollLeft;i++);
-    if (i<c_lTabs)
-     iNextTab=i-1;
-   }
-  } else {
-   if (g_rglTabX[c_lTabs]+6>offsetWidth+scrollLeft) {
-    for (i=0;i<c_lTabs&&g_rglTabX[i]<=scrollLeft;i++);
-    if (i<c_lTabs)
-     iNextTab=i;
-   }
-  }
- }
- return iNextTab;
+.sheet-panel {
+    display: none;
+    padding: 10px 14px 40px;
 }
-
-function fnScrollTabs(fDir)
-{
- var iNextTab=fnNextTab(fDir);
-
- if (iNextTab>=0) {
-  frames['frTabs'].scroll(g_rglTabX[iNextTab],0);
-  return true;
- } else
-  return false;
+.sheet-panel.active {
+    display: block;
 }
-
-function fnFastScrollTabs(fDir)
-{
- if (c_lTabs>16)
-  frames['frTabs'].scroll(g_rglTabX[fDir?c_lTabs-1:0],0);
- else
-  if (fnScrollTabs(fDir)>0) window.setTimeout("fnFastScrollTabs("+fDir+");",5);
+.table.mind {
+    margin-bottom: 10px;
 }
-
-function fnSetTabProps(iTab,fActive)
-{
- var iCol=fnTabToCol(iTab);
- var i;
-
- if (iTab>=0) {
-  with (frames['frTabs'].document.all) {
-   with (tbTabs) {
-    for (i=0;i<=4;i++) {
-     with (rows[i]) {
-      if (i==0)
-       cells[iCol].style.background=c_rgszClr[fActive?0:2];
-      else if (i>0 && i<4) {
-       if (fActive) {
-        cells[iCol-1].style.background=c_rgszClr[2];
-        cells[iCol].style.background=c_rgszClr[0];
-        cells[iCol+1].style.background=c_rgszClr[2];
-       } else {
-        if (i==1) {
-         cells[iCol-1].style.background=c_rgszClr[2];
-         cells[iCol].style.background=c_rgszClr[1];
-         cells[iCol+1].style.background=c_rgszClr[2];
-        } else {
-         cells[iCol-1].style.background=c_rgszClr[4];
-         cells[iCol].style.background=c_rgszClr[(i==2)?2:4];
-         cells[iCol+1].style.background=c_rgszClr[4];
-        }
-       }
-      } else
-       cells[iCol].style.background=c_rgszClr[fActive?2:4];
-     }
-    }
-   }
-   with (aTab[iTab].style) {
-    cursor=(fActive?"default":"hand");
-    color=c_rgszClr[3];
-   }
-  }
- }
+.table.mind th,
+.table.mind td {
+    vertical-align: middle;
 }
-
-function fnMouseOverScroll(iCtl)
-{
- frames['frScroll'].document.all.tdScroll[iCtl].style.color=c_rgszClr[7];
+.other-data-table td {
+    font-size: 15px;
+    line-height: 1.5;
+    padding: 10px 12px;
+    white-space: normal;
 }
-
-function fnMouseOutScroll(iCtl)
-{
- frames['frScroll'].document.all.tdScroll[iCtl].style.color=c_rgszClr[6];
+.tab-jump {
+    color: #23B5D3 !important;
 }
-
-function fnMouseOverTab(iTab)
-{
- if (iTab!=g_iShCur) {
-  var iCol=fnTabToCol(iTab);
-  with (frames['frTabs'].document.all) {
-   tdTab[iTab].style.background=c_rgszClr[5];
-  }
- }
+.plain-cell {
+    color: #b7c2d0;
+    font-weight: 600;
 }
-
-function fnMouseOutTab(iTab)
-{
- if (iTab>=0) {
-  var elFrom=frames['frTabs'].event.srcElement;
-  var elTo=frames['frTabs'].event.toElement;
-
-  if ((!elTo) ||
-   (elFrom.tagName==elTo.tagName) ||
-   (elTo.tagName=="A" && elTo.parentElement!=elFrom) ||
-   (elFrom.tagName=="A" && elFrom.parentElement!=elTo)) {
-
-   if (iTab!=g_iShCur) {
-    with (frames['frTabs'].document.all) {
-     tdTab[iTab].style.background=c_rgszClr[1];
-    }
-   }
-  }
- }
+html[data-theme="light"] .other-tabs {
+    background: #eef3f9;
+    border-bottom-color: #cbd5e1;
 }
-
-function fnSetActiveSheet(iSh)
-{
- if (iSh!=g_iShCur) {
-  fnSetTabProps(g_iShCur,false);
-  fnSetTabProps(iSh,true);
-  g_iShCur=iSh;
- }
+html[data-theme="light"] .other-tab {
+    background: #fff;
+    color: #173c67;
+    border-color: #cbd5e1;
 }
-
- window.g_iIEVer=fnGetIEVer();
- if (window.g_iIEVer>=4)
-  fnBuildFrameset();
-//-->
-</script>
-<![endif]><!--[if gte mso 9]><xml>
- <x:ExcelWorkbook>
-  <x:ExcelWorksheets>
-   <x:ExcelWorksheet>
-    <x:Name>0</x:Name>
-    <x:WorksheetSource HRef="Other_files/sheet001.htm"/>
-   </x:ExcelWorksheet>
-   <x:ExcelWorksheet>
-    <x:Name>Marketing</x:Name>
-    <x:WorksheetSource HRef="Other_files/sheet002.htm"/>
-   </x:ExcelWorksheet>
-   <x:ExcelWorksheet>
-    <x:Name>Repair</x:Name>
-    <x:WorksheetSource HRef="Other_files/sheet003.htm"/>
-   </x:ExcelWorksheet>
-   <x:ExcelWorksheet>
-    <x:Name>$$</x:Name>
-    <x:WorksheetSource HRef="Other_files/sheet004.htm"/>
-   </x:ExcelWorksheet>
-   <x:ExcelWorksheet>
-    <x:Name>Food</x:Name>
-    <x:WorksheetSource HRef="Other_files/sheet005.htm"/>
-   </x:ExcelWorksheet>
-   <x:ExcelWorksheet>
-    <x:Name>Freelaning</x:Name>
-    <x:WorksheetSource HRef="Other_files/sheet006.htm"/>
-   </x:ExcelWorksheet>
-   <x:ExcelWorksheet>
-    <x:Name>Advise</x:Name>
-    <x:WorksheetSource HRef="Other_files/sheet007.htm"/>
-   </x:ExcelWorksheet>
-   <x:ExcelWorksheet>
-    <x:Name>Clothes</x:Name>
-    <x:WorksheetSource HRef="Other_files/sheet008.htm"/>
-   </x:ExcelWorksheet>
-   <x:ExcelWorksheet>
-    <x:Name>Sports</x:Name>
-    <x:WorksheetSource HRef="Other_files/sheet009.htm"/>
-   </x:ExcelWorksheet>
-   <x:ExcelWorksheet>
-    <x:Name>Home</x:Name>
-    <x:WorksheetSource HRef="Other_files/sheet010.htm"/>
-   </x:ExcelWorksheet>
-   <x:ExcelWorksheet>
-    <x:Name>Law</x:Name>
-    <x:WorksheetSource HRef="Other_files/sheet011.htm"/>
-   </x:ExcelWorksheet>
-   <x:ExcelWorksheet>
-    <x:Name>Jobs</x:Name>
-    <x:WorksheetSource HRef="Other_files/sheet012.htm"/>
-   </x:ExcelWorksheet>
-   <x:ExcelWorksheet>
-    <x:Name>Post</x:Name>
-    <x:WorksheetSource HRef="Other_files/sheet013.htm"/>
-   </x:ExcelWorksheet>
-   <x:ExcelWorksheet>
-    <x:Name>Search</x:Name>
-    <x:WorksheetSource HRef="Other_files/sheet014.htm"/>
-   </x:ExcelWorksheet>
-  </x:ExcelWorksheets>
-  <x:Stylesheet HRef="Other_files/stylesheet.css"/>
-  <x:WindowHeight>11040</x:WindowHeight>
-  <x:WindowWidth>20730</x:WindowWidth>
-  <x:WindowTopX>32767</x:WindowTopX>
-  <x:WindowTopY>32767</x:WindowTopY>
-  <x:TabRatio>899</x:TabRatio>
-  <x:ProtectStructure>False</x:ProtectStructure>
-  <x:ProtectWindows>False</x:ProtectWindows>
- </x:ExcelWorkbook>
-</xml><![endif]-->
+html[data-theme="light"] .other-tab:hover {
+    background: #dbe7f6;
+    border-color: #1456a0;
+    color: #1456a0;
+}
+html[data-theme="light"] .other-tab.active {
+    background: #1456a0;
+    border-color: #1456a0;
+    color: #fff;
+}
+html[data-theme="light"] .tab-jump {
+    color: #0f766e !important;
+}
+html[data-theme="light"] .plain-cell {
+    color: #52657a;
+}
+</style>
 </head>
+<body id="test">
+<script src="../js/nav.js"></script>
 
-<frameset rows="*,39" border=0 width=0 frameborder=no framespacing=0>
- <frame src="Other_files/sheet001.htm" name="frSheet">
- <frame src="Other_files/tabstrip.htm" name="frTabs" marginwidth=0 marginheight=0>
- <noframes>
-  <body>
-   <p>This page uses frames, but your browser doesn't support them.</p>
-  </body>
- </noframes>
-</frameset>
+<div class="other-tabs" role="tablist" aria-label="Other sections">
+  <button type="button" class="other-tab active" data-tab="tab-0">0</button>
+  <button type="button" class="other-tab" data-tab="tab-marketing">Marketing</button>
+  <button type="button" class="other-tab" data-tab="tab-repair">Repair</button>
+  <button type="button" class="other-tab" data-tab="tab-money">$$</button>
+  <button type="button" class="other-tab" data-tab="tab-food">Food</button>
+  <button type="button" class="other-tab" data-tab="tab-freelaning">Freelaning</button>
+  <button type="button" class="other-tab" data-tab="tab-advise">Advise</button>
+  <button type="button" class="other-tab" data-tab="tab-clothes">Clothes</button>
+  <button type="button" class="other-tab" data-tab="tab-sports">Sports</button>
+  <button type="button" class="other-tab" data-tab="tab-home">Home</button>
+  <button type="button" class="other-tab" data-tab="tab-law">Law</button>
+  <button type="button" class="other-tab" data-tab="tab-jobs">Jobs</button>
+  <button type="button" class="other-tab" data-tab="tab-post">Post</button>
+  <button type="button" class="other-tab" data-tab="tab-search">Search</button>
+</div>
+
+<main id="other-content">
+<section id="tab-0" class="sheet-panel active" data-label="0">
+<table class="table mind">
+<tr><th dir="auto"><a href="1.html">1</a></th><th dir="auto"><a href="#tab-money" class="tab-jump" data-tab="tab-money">2</a></th><th dir="auto"><a href="CS/CS.html">CS</a></th><th dir="auto"><a href="#tab-home" class="tab-jump" data-tab="tab-home">Real State</a></th><th dir="auto"><a href="#tab-food" class="tab-jump" data-tab="tab-food">Body</a></th><th dir="auto"><a href="#tab-repair" class="tab-jump" data-tab="tab-repair">صيانة</a></th><th dir="auto"><a href="#tab-jobs" class="tab-jump" data-tab="tab-jobs">Jobs</a></th><th dir="auto"><a href="#tab-marketing" class="tab-jump" data-tab="tab-marketing">Marketing</a></th><th dir="auto"><a href="#tab-freelaning" class="tab-jump" data-tab="tab-freelaning">Freelancing</a></th></tr>
+<tr><th dir="auto"><a href="https://www.youtube.com/@dwdocarabia/videos">DW وثائقية</a></th><th dir="auto"><a href="https://www.facebook.com/bashmohandesx">محمد الشريف</a></th><th dir="auto"><a href="https://www.facebook.com/BnSamy">بن سامي</a></th><th dir="auto"><a href="https://www.facebook.com/mohamedsayedalyhassan">م/ محمد سيد</a></th><th dir="auto"><a href="https://www.reddit.com/r/PersonalFinanceEgypt">Personal Finance EG</a></th><th dir="auto"><a href="https://www.glassdoor.com/">GlassDoor</a></th><th dir="auto"><a href="https://mcit.gov.eg/">IT Ministry</a></th><th dir="auto"><a href="https://www.facebook.com/tiec.egypt">TIECEgypt</a></th><th dir="auto"><a href="#tab-law" class="tab-jump" data-tab="tab-law">Law</a></th></tr>
+<tr><th dir="auto"><a href="https://www.facebook.com/InnovEgypt">InnovEgypt</a></th><th dir="auto"><a href="https://www.free4talk.com/">Free 4 Talk</a></th><th dir="auto"><a href="https://www.mathsisfun.com/">Math Is Fun</a></th><th dir="auto"><a href="https://domprojects.com/webtools/sri_hash_generator">SRI Hash Generator</a></th><th dir="auto"><a href="https://onlinesim.io/auth/login/?redirect=/v2/history/">onlinesim</a></th><th dir="auto"><a href="https://equran.me/">Ketab</a></th><th dir="auto"><a href="https://printige.net/">Printige</a></th><th dir="auto"><a href="#tab-post" class="tab-jump" data-tab="tab-post">Posts</a></th></tr>
+<tr><th dir="auto">Soul Health</th></tr>
+<tr><th dir="auto"><a href="https://www.youtube.com/c/MakanyWorld/videos">فقه النفس/مكاني</a></th><th dir="auto"><a href="https://www.youtube.com/@Archive_Makany_World/videos">أرشيف فقه النفس</a></th><th dir="auto"><a href="https://www.youtube.com/channel/UCWt3O9HfHs8-LqBFnRj1wZw/videos">سنحيا كراما</a></th><th dir="auto"><a href="https://www.youtube.com/@Sha5bata/videos">شخبطة</a></th><th dir="auto"><a href="https://www.youtube.com/@samirmoustafa/videos">سمير مصطفي</a></th><th dir="auto"><a href="https://www.youtube.com/user/YasserHozaimy/videos">منصة خطوة</a></th><th dir="auto"><a href="https://www.youtube.com/channel/UCScQCjryYxfCeLFdmmMm1EA">جرد الكتب السلفية</a></th><th dir="auto"><a href="https://www.youtube.com/c/AbdulRazapAlbadr2345/videos">عبد الرزاق البدر</a></th><th dir="auto"><a href="https://www.youtube.com/@DrShaalTube/videos">د. محمد خير الشعّال</a></th></tr>
+<tr><th dir="auto"><a href="https://www.youtube.com/@Alkulify1/videos">عبد الله بن فهد</a></th><th dir="auto"><a href="https://www.youtube.com/channel/UC-GsjCkUB5ndNryHMDdYfTA/videos">جهاد حافظ</a></th><th dir="auto"><a href="https://www.facebook.com/AcademyZAD">زاد</a></th><th dir="auto"><a href="https://www.youtube.com/channel/UCnc4DP-ohpBFg51ogObyMeQ/videos">الدفاع العقدي</a></th><th dir="auto"><a href="https://www.youtube.com/c/Shuounislamiya/videos">شؤون اسلاميه</a></th><th dir="auto"><a href="https://www.youtube.com/user/Albyyinah/videos">البينة</a></th></tr>
+<tr><th dir="auto">Library مكتبة</th></tr>
+<tr><th dir="auto"><a href="https://openstax.org/">Openstax</a></th><th dir="auto"><a href="https://arxiv.org/archive/math">Arxiv-math</a></th><th dir="auto"><a href="https://arxiv.org/archive/cs">Arxiv-cs</a></th><th dir="auto"><a href="https://www.noor-book.com/">Noor Book</a></th><th dir="auto"><a href="https://waqfeya.net/index.php">التوفيقية</a></th><th dir="auto"><a href="https://www.hindawi.org/">هنداوي</a></th><th dir="auto"><a href="https://www.ktaab.com/sections">كتاب</a></th><th dir="auto"><a href="https://www.aseeralkotb.com/">عصير الكتب</a></th><th dir="auto"><a href="https://www.youtube.com/c/SamiAlbatati/videos">سامي البطاطي</a></th></tr>
+<tr><th dir="auto"><a href="https://zlibrary.to/">Z Library</a></th><th dir="auto"><a href="https://www.pdfdrive.com/">PDF Drive</a></th><th dir="auto"><a href="https://link.springer.com/">Springer</a></th><th dir="auto"><a href="http://dar.bibalex.org/webpages/dar.jsf">مكتبة الاسكندريه</a></th><th dir="auto"><a href="https://www.youtube.com/channel/UCPnXSD5IUw3YdhUy5emn_qg/videos">الزتونه</a></th><th dir="auto"><a href="https://www.youtube.com/@a5drcom/videos">اخضر</a></th><th dir="auto"><a href="https://www.youtube.com/c/AliMuhammadAli/videos">علي محمد</a></th><th dir="auto"><a href="https://www.youtube.com/channel/UCyQw44YqPM0kDCHYQmGPVeQ/videos">سعد القحطاني</a></th><th dir="auto"><a href="https://www.youtube.com/@albadr09/videos">الشيخ عبد الرزاق البدر</a></th></tr>
+<tr><th dir="auto">English تعلم اللغة الانجليزية</th></tr>
+<tr><th dir="auto"><a href="https://englishteststore.net/">English test store</a></th><th dir="auto"><a href="https://www.cambridgeenglish.org/">cambridge english</a></th><th dir="auto">duolingo</th><th dir="auto">englishtag</th><th dir="auto"><a href="https://learningenglish.voanews.com/">learning english</a></th><th dir="auto"><a href="https://www.cambly.com/english?lang=en">cambly</a></th><th dir="auto"><a href="https://www.aucegypt.edu/ar">aucegypt</a></th><th dir="auto"><a href="https://www.youtube.com/c/EnglishClass101/videos">E Class 101</a></th><th dir="auto"><a href="https://www.duolingo.com/learn">Duolingo</a></th></tr>
+<tr><th dir="auto"><a href="https://learnenglish.britishcouncil.org/online-english-level-test">british council</a></th><th dir="auto"><a href="https://www.abaenglish.com/en/english-level-test">abaenglish</a></th><th dir="auto"><a href="https://www.facebook.com/BerlitzEgypt">BerlitzEgypt</a></th><th dir="auto"><a href="https://www.bbc.co.uk/learningenglish">bbc.co</a></th><th dir="auto"><a href="https://www.espressoenglish.net/english-tips-blog">espresso english</a></th><th dir="auto"><a href="https://www.languagelevel.com/english/index.php">languagelevel</a></th><th dir="auto"><a href="https://www.busuu.com/">busuu</a></th><th dir="auto"><a href="https://www.youtube.com/@SingleStepEnglish/videos">Single Step E</a></th><th dir="auto"><a href="https://www.youtube.com/@Culips">Culips E</a></th></tr>
+<tr><th dir="auto"><a href="https://www.espressoenglish.net/how-to-learn-english-for-free-50-websites-for-free-english-lessons">Espresso English ?</a></th><th dir="auto"><a href="https://test-english.com/">test-english</a></th><th dir="auto"><a href="https://www.e2english.com/Home/PlacementTest?gclid=Cj0KCQjwhqaVBhCxARIsAHK1tiMYX2k6u4GzYTpUkafFVpF4BUV_bgOumu6I4thoubdtYzqd9k5NKwoaApt3EALw_wcB">e2english</a></th><th dir="auto"><a href="https://www.youtube.com/@englishlisteningexercises9303/videos">English Listening Exercises</a></th><th dir="auto"><a href="https://www.youtube.com/c/GoNaturalEnglish/videos">Go Natural E</a></th><th dir="auto"><a href="https://www.youtube.com/c/ZAmericanEnglish/videos">ZAmericanEnglish</a></th><th dir="auto"><a href="https://www.youtube.com/c/VeronikaMark">Veronika Mark</a></th><th dir="auto"><a href="https://www.youtube.com/c/AmigosIngleses/videos">Amigos Ingleses</a></th><th dir="auto"><a href="https://www.youtube.com/c/EnglishwithLucy/videos">E With Lucy</a></th></tr>
+<tr><th dir="auto"><a href="https://www.youtube.com/c/LearnEnglishwithBobtheCanadian/videos">Bob the Canadian</a></th><th dir="auto"><a href="https://www.youtube.com/c/MasterEnglish/videos">Master E</a></th><th dir="auto"><a href="https://www.youtube.com/c/rachelsenglish">Rachels E</a></th><th dir="auto"><a href="https://www.youtube.com/c/mmmEnglish_Emma">mmm E</a></th><th dir="auto"><a href="https://www.youtube.com/c/englishforyoutv">E for you tv</a></th><th dir="auto"><a href="https://www.youtube.com/user/EnglishAnyone">E Anyone</a></th><th dir="auto"><a href="https://www.youtube.com/@EdMoTestsandQuizzes/videos">EdMo Tests,Quizzes</a></th><th dir="auto"><a href="https://www.youtube.com/c/OneMinuteEnglish/videos">One Minute E</a></th><th dir="auto"><a href="https://www.youtube.com/@7ESLLearningEnglish/videos">7ESL Learning English</a></th></tr>
+</table>
+<hr style="height:0.1px; border-top: 0.1px solid yellow;">
+<table class="table mind">
+<tr><th dir="auto">إنت هتبقي مديري المباشر ؟</th><th dir="auto">إنت أي رأيك عامة في الخطوة دي ؟ إني اجي xxx ؟ هل الشغل هيبرد و لا رموتلي او احتمال قدام يبقي رموتلي اي التحديات اللي هواجها او اتعلمها اي ال main rules بتاعتي اي الحاجات إللي تنصحني أركز عليها هل ف احتمال يبقي فيه تعامل مع ال. Cloud</th></tr>
+<tr><th dir="auto">هل بتحطلي roadmap او planing أل next step</th></tr>
+</table>
+</section>
+<section id="tab-marketing" class="sheet-panel" data-label="Marketing">
+<table class="table mind">
+<tr><th dir="auto"><a href="https://moz.com/">MOZ</a></th><th dir="auto"><a href="https://www.hubspot.com/resources">Hub Spot</a></th><th dir="auto"><a href="https://ads.google.com/home/tools/keyword-planner">keyword-planner</a></th><th dir="auto"><a href="https://www.wordstream.com/keywords">Word Stream</a></th><th dir="auto"><a href="https://keywordtool.io/">Keyword Tool</a></th><th dir="auto"><a href="https://unbounce.com/">unbounce</a></th></tr>
+<tr><th dir="auto"><a href="https://www.gettyimages.com/">getty images</a></th><th dir="auto"><a href="https://www.curata.com/">Hub curataspot</a></th><th dir="auto"><a href="https://answerthepublic.com/">answer the public</a></th><th dir="auto"><a href="https://www.iab.com/">IAB</a></th><th dir="auto"><a href="https://www.brandbucket.com/names">Brand Bucket</a></th><th dir="auto"><a href="https://trends.google.com/trends/story/US_cu_b4fsy3IBAADxzM_en">Google Trends</a></th></tr>
+<tr><th dir="auto"><a href="https://www.scoop.it/">scoop</a></th><th dir="auto"><a href="https://www.optimizely.com/">optimizely</a></th><th dir="auto"><a href="https://bitly.com/">bitly</a></th><th dir="auto"><a href="https://growthhackers.com/posts">growthhackers</a></th><th dir="auto"><a href="https://www.spiderstrategies.com/kpi">spiderstrategies</a></th><th dir="auto"><a href="https://pixabay.com/">Pixabay</a></th></tr>
+<tr><th dir="auto"><a href="https://feedly.com/i/welcome">feedly</a></th><th dir="auto"><a href="https://backlinko.com/hub/content/repurposing">backlinko</a></th><th dir="auto"><a href="https://www.betterment.com/">betterment</a></th><th dir="auto"><a href="https://www.flickr.com/explore">Flickr</a></th><th dir="auto"><a href="https://www.portent.com/tools/title-maker">portent</a></th><th dir="auto"><a href="https://www.strategyzer.com/">strategyzer</a></th></tr>
+<tr><th dir="auto"><a href="https://ga-dev-tools.appspot.com/campaign-url-builder">ga-dev-tools appspot</a></th><th dir="auto"><a href="https://www.facebook.com/groups/yallamarketingegypt">يلا ماركتينج</a></th></tr>
+<tr><th dir="auto"><a href="#tab-0" class="tab-jump" data-tab="tab-0">Back</a></th></tr>
+</table>
+</section>
+<section id="tab-repair" class="sheet-panel" data-label="Repair">
+<table class="table mind">
+<tr><th dir="auto"><a href="https://www.facebook.com/groups/154089014994996/">عباقرة الغسالات الأوتوماتيك</a></th><th dir="auto"><a href="https://www.youtube.com/c/AlaaElwakilTHINGS/videos">Alaa Elwakil</a></th><th dir="auto"><a href="https://www.youtube.com/channel/UCpzYeWbOFwHztPgliIB8f_g/videos">Mr SunY</a></th><th dir="auto"><a href="https://www.youtube.com/c/StumpyNubs/videos">Stumpy Nubs</a></th><th dir="auto"><a href="https://www.youtube.com/user/iFixitYourself/videos">i Fixit</a></th><th dir="auto"><a href="https://www.youtube.com/channel/UCWHv8H8xJm6ZngPq6CvJTtQ/videos">العالميه لصيانة الاجهزه المنزليه</a></th><th dir="auto"><a href="https://www.facebook.com/elsaied1021969">مركز سلمي</a></th></tr>
+<tr><th dir="auto"><a href="https://www.facebook.com/groups/Alwarshaonline/">الورشه اونلاين‏</a></th><th dir="auto"><a href="https://www.maharaeg.com/index-ar.html">Mahara</a></th><th dir="auto"><a href="https://taskty.com/">Taskty</a></th><th dir="auto"><a href="https://elhandasiaegypt.com/">El Handasia</a></th><th dir="auto"><a href="https://www.facebook.com/fixawy">Fixawy</a></th><th dir="auto"><a href="https://primo-service.com/">Primo</a></th><th dir="auto"><a href="https://www.facebook.com/Mody.Han.egypt">Mody.Han</a></th></tr>
+<tr><th dir="auto"><a href="https://www.facebook.com/groups/lc4arabGroup/">رابطة العاملين في مجال التيار الخفيف</a></th></tr>
+<tr><th dir="auto"><a href="https://www.facebook.com/groups/717444615260572/">اعمل صيانة اجهزتك بنفسك</a></th></tr>
+<tr><th dir="auto"><a href="https://www.facebook.com/groups/152948938237746/">صيانة الغسالات الفول اتوماتيك</a></th></tr>
+</table>
+<hr style="height:0.1px; border-top: 0.1px solid yellow;">
+<table class="table mind">
+<tr><th dir="auto"><a href="https://www.facebook.com/groups/1186371621480897/">الحرفيون الهواه</a></th></tr>
+<tr><th dir="auto"><a href="https://www.facebook.com/groups/3280900041938149/">صلح معنا اجهزتك المنزليه (الجروب الاصلي Official group) بيت العائله</a></th></tr>
+</table>
+<hr style="height:0.1px; border-top: 0.1px solid yellow;">
+<table class="table mind">
+<tr><th dir="auto"><a href="https://www.facebook.com/groups/1781709402139678/">صيانة الغسالات والثلاجات والتكييف</a></th></tr>
+</table>
+<hr style="height:0.1px; border-top: 0.1px solid yellow;">
+<table class="table mind">
+<tr><th dir="auto"><a href="https://www.facebook.com/groups/mouhammadezziah/">عشق الالكترونيات...فكر...إبداع...حضارة</a></th></tr>
+</table>
+<hr style="height:0.1px; border-top: 0.1px solid yellow;">
+<table class="table mind">
+<tr><th dir="auto">Group Name</th><th dir="auto">Groud ID || Desc</th></tr>
+<tr><th dir="auto"><a href="https://www.facebook.com/groups/413741036877519">اسأل عن الأجهزة الكهربائية</a></th><th dir="auto">413741036877519</th><th dir="auto"><a href="#tab-0" class="tab-jump" data-tab="tab-0">Back</a></th></tr>
+<tr><th dir="auto"><a href="https://www.facebook.com/groups/egreview">Egypt Review - ريفيو مصر</a></th><th dir="auto">egreview</th></tr>
+<tr><th dir="auto">اعرفى جهازك قبل ما تشتريه</th><th dir="auto">430730164677863</th></tr>
+<tr><th dir="auto"><a href="https://www.facebook.com/groups/yestahil/">Yestahil‎ Community</a></th><th dir="auto">144465839661294</th></tr>
+<tr><th dir="auto"><a href="https://www.facebook.com/groups/2643200559245464/">بيت التشطيب والديكور</a></th><th dir="auto">2643200559245464</th></tr>
+</table>
+<hr style="height:0.1px; border-top: 0.1px solid yellow;">
+<table class="table mind">
+<tr><th dir="auto"><a href="https://www.youtube.com/@bassemelgarhi/videos">bassem elgarhi</a></th><th dir="auto">for home finishes</th></tr>
+</table>
+<hr style="height:0.1px; border-top: 0.1px solid yellow;">
+<table class="table mind">
+<tr><th dir="auto"><a href="https://www.facebook.com/Homzmart/">HomeZmart</a></th><th dir="auto"><a href="https://www.youtube.com/watch?v=94Y0rXq5Wzc">تركيب سيراميك علي سيراميك بمادة</a></th></tr>
+<tr><th dir="auto"><a href="https://www.facebook.com/groups/201156470435125/">البيت الكبير للديكور</a></th></tr>
+<tr><th dir="auto"><a href="https://www.facebook.com/groups/DecoristaEgypt/">البيت الكبير</a></th></tr>
+<tr><th dir="auto"><a href="https://www.facebook.com/groups/1019212531557643/">مهندسين ديكور</a></th></tr>
+</table>
+</section>
+<section id="tab-money" class="sheet-panel" data-label="$$">
+<table class="table mind">
+<tr><th dir="auto"><a href="https://www.youtube.com/@MokhbirEqtisadi/videos">المخبر الاقتصادي</a></th><th dir="auto"><a href="https://www.youtube.com/@SharkTankEgypt/videos">Shark Tank</a></th><th dir="auto"><a href="https://sa.investing.com/">Investing</a></th><th dir="auto"><a href="https://www.mubasher.info/countries/eg">مباشر</a></th><th dir="auto"><a href="https://www.youtube.com/channel/UCSTPH3s5vBdblQR7CP85GWw/videos">مصطفى شاهين</a></th><th dir="auto"><a href="https://www.facebook.com/groups/841535960276202">استثمار بلا انهيار</a></th><th dir="auto"><a href="https://www.youtube.com/@mohamedmohi8982/videos">محمد محي ( اقتصاد )</a></th><th dir="auto"><a href="#tab-0" class="tab-jump" data-tab="tab-0">Back</a></th></tr>
+<tr><th dir="auto"><a href="https://www.youtube.com/@alfayda-3463/videos">الفايدة</a></th><th dir="auto"><a href="https://www.youtube.com/@ektesadmanzly/videos">محمد البسيوني</a></th><th dir="auto"><a href="https://www.ebi.gov.eg/?lang=ar">EBI</a></th><th dir="auto"><a href="https://www.facebook.com/hany.tawfik2">هاني توفيق</a></th><th dir="auto"><a href="https://www.facebook.com/khedrwbusiness">خضر و بزنس</a></th><th dir="auto"><a href="https://www.facebook.com/mohamedhossamkhedr">محمد خضر</a></th></tr>
+</table>
+<hr style="height:0.1px; border-top: 0.1px solid yellow;">
+<table class="table mind">
+<tr><th dir="auto"><a href="https://www.youtube.com/c/FinBeeAcademy/videos">Fin Bee</a></th><th dir="auto"><a href="https://www.youtube.com/c/GrowthEngine100/videos">Growth Engine</a></th><th dir="auto"><a href="https://www.youtube.com/c/ehabmes/videos">ايهاب مٌسلم</a></th><th dir="auto"><a href="https://www.youtube.com/c/E3melBusinessArabic/videos">إعمل بيزنس</a></th><th dir="auto"><a href="https://www.youtube.com/channel/UCCEn3Vf1_QDBVTuz9EXrDtw/videos">زكاة العلم إبلاغه</a></th><th dir="auto"><a href="https://www.youtube.com/user/samatawy/videos">سامح عطاوي</a></th><th dir="auto"><a href="https://www.youtube.com/channel/UCZ4C_uCzDQYXOqwfDfzfRhQ/videos">احمد البيلي</a></th></tr>
+<tr><th dir="auto"><a href="https://corporatefinanceinstitute.com/">CFI</a></th><th dir="auto"><a href="https://www.facebook.com/Accounting.office.hatem/posts/719488698235998/">كتب تجارة</a></th><th dir="auto"><a href="https://drive.google.com/drive/folders/0BzSN-W9vv152SHBaUF9UekdUNXM?fbclid=IwAR2aH0ObzqVzouPewjUUAEWq_6lz4ZJpWQoE41WRnhYo7pJWEV0qc4pEJrY&amp;resourcekey=0-20oUDhCfamMKTlXHvkSt7A">كتب تجارة2</a></th><th dir="auto"><a href="https://www.youtube.com/channel/UCeR2z-G7ncZSWHIv3pOcegA/videos">وليد اسماعيل</a></th><th dir="auto"><a href="https://www.youtube.com/@AbdullahGalal/videos">عبدالله جلال SAP, CMA</a></th><th dir="auto"><a href="https://www.youtube.com/@Accountingforever/videos">Accounting forever</a></th></tr>
+</table>
+<hr style="height:0.1px; border-top: 0.1px solid yellow;">
+<table class="table mind">
+<tr><th dir="auto"><a href="https://goldprice.org/">Gold Price</a></th><th dir="auto"><a href="https://egypt.gold-price-today.com/">Gold Price EG</a></th><th dir="auto"><a href="https://market.isagha.com/">I Sagha</a></th><th dir="auto"><a href="https://egyptgold-eg.com/">Egypt Gold</a></th><th dir="auto"><a href="https://www.elgallagold.com/">Elgalla Gold</a></th><th dir="auto"><a href="https://swissgold.com.eg/">Swiss Gold</a></th><th dir="auto"><a href="https://egypt.gold-era.com/ar">Gold Era</a></th></tr>
+</table>
+</section>
+<section id="tab-food" class="sheet-panel" data-label="Food">
+<table class="table mind other-data-table">
+<tr><td dir="auto">الفطار | العشاء</td><td dir="auto">Cal/100 gm</td><td dir="auto">بروتين حيواني</td><td dir="auto">إضافات للطعام Cal/100 gm</td><td dir="auto">ممنوعات</td><td dir="auto"><a href="#tab-0" class="tab-jump" data-tab="tab-0">Back</a></td></tr>
+<tr><td dir="auto">2 بيضة مسلوقة</td><td dir="auto">77.5</td><td dir="auto">أسماك</td><td dir="auto">Cal/100 gm</td><td dir="auto">الخل</td><td dir="auto">18</td><td dir="auto">المقليات / زيوت القلي</td><td dir="auto">الملح الابيض</td></tr>
+<tr><td dir="auto">جبنة قريش /</td><td dir="auto">98</td><td dir="auto">تونة غير مفتتة كل اسبوع يتم تصفيتها من كل الزيوت اللى فيها و نقعها في الخل</td><td dir="auto">132</td><td dir="auto">خل تفاح</td><td dir="auto">22</td><td dir="auto">المعجنات / العيش الابيض</td><td dir="auto">السكر / الحلويات</td></tr>
+<tr><td dir="auto">شوفان</td><td dir="auto">76</td><td dir="auto">سلمون</td><td dir="auto">120</td><td dir="auto">عصير ليمون</td><td dir="auto">22</td><td dir="auto">العصائر و عصائر الفواكه</td><td dir="auto">الفول / الطعمية</td></tr>
+<tr><td dir="auto">زبادي</td><td dir="auto">61</td><td dir="auto">بلطي مشوي</td><td dir="auto">128</td><td dir="auto">فلفل حار</td><td dir="auto">40</td><td dir="auto">الأرز / المكرونة</td><td dir="auto">اللبان</td></tr>
+<tr><td dir="auto">كيري / شيدر لون فاتح / لبنة</td><td dir="auto">جمبري مشوي</td><td dir="auto">100</td><td dir="auto">زيتون اخضر</td><td dir="auto">115/100gm</td><td dir="auto">الجبن المعلبة / الجبنة الرومي / المش / النستو</td><td dir="auto">ممنوع الشاي بعد الاكل</td></tr>
+<tr><td dir="auto">مودزريلا/بارميزان/فيتا 100% طبيعي</td><td dir="auto">سردين</td><td dir="auto">كركم ( مادة الكركمين )</td><td dir="auto">كمون</td></tr>
+<tr><td dir="auto">طبق شوربة خضار 1</td><td dir="auto">Table</td><td dir="auto">ماكريلا</td><td dir="auto">ملح البحر او الهيمالايا</td><td dir="auto">اضافات مش كويسة للرجال (التستيرون)</td></tr>
+<tr><td dir="auto">طبق سلطة 1</td><td dir="auto">Table</td><td dir="auto">جزل / بياض</td><td dir="auto">فص ثوم يومي</td><td dir="auto">حنطة</td><td dir="auto">نعناع</td><td dir="auto">بذور الكتان</td></tr>
+<tr><td dir="auto">لحوم</td><td dir="auto">Cal/100 gm</td><td dir="auto">فول سودانى - بندق</td><td dir="auto">لوز - كاجو - فستق - عين جمل</td><td dir="auto">العرقسوس</td><td dir="auto">فول الصويا</td></tr>
+<tr><td dir="auto">الغذاء</td><td dir="auto">Cal/100 gm</td><td dir="auto">كبدة جملي</td><td dir="auto">143</td></tr>
+<tr><td dir="auto">بروكلي</td><td dir="auto">مشروبات / يومي</td></tr>
+<tr><td dir="auto">عدس</td><td dir="auto">69</td><td dir="auto">فراخ</td><td dir="auto">Cal/100 gm</td><td dir="auto">جنزبيل / كمون</td><td dir="auto">قرفة / ينسون</td></tr>
+<tr><td dir="auto">سبانخ</td><td dir="auto">23</td><td dir="auto">كبدة</td><td dir="auto">120</td><td dir="auto">كرفس / بقدونس</td><td dir="auto">ليمون</td></tr>
+<tr><td dir="auto">بروتين حيواني</td><td dir="auto">Table</td><td dir="auto">شاي / كركديه</td><td dir="auto">100:400مل قهوة (يفضل بعد الظهر)</td><td dir="auto">شيكولاتة غامقة</td><td dir="auto">اكتر من 70% كاكاو</td></tr>
+<tr><td dir="auto">طبق خضار 1</td><td dir="auto">Table</td><td dir="auto">لبن رايب || جاموسى</td><td dir="auto">لبن جوز الهند</td></tr>
+<tr><td dir="auto">طبق سلطة 1</td><td dir="auto">Table</td><td dir="auto">مكونات السلطة 1</td><td dir="auto">Cal/100 gm</td><td dir="auto">بليلة - برتقال بالجزر</td><td dir="auto">حمص الشام</td></tr>
+<tr><td dir="auto">خيار</td><td dir="auto">12/100gm</td></tr>
+<tr><td dir="auto">طبق شوربة خضار 1</td><td dir="auto">Cal/100 gm</td><td dir="auto">خس</td><td dir="auto">15/100gm</td><td dir="auto">Vitamins and Minerals</td></tr>
+<tr><td dir="auto">جزر / بسلة</td><td dir="auto">طماطم</td><td dir="auto">18/100gm</td><td dir="auto">Omega 3</td><td dir="auto">10/ 1 Caps</td></tr>
+<tr><td dir="auto">لوبيا / حمص</td><td dir="auto">بقدونس</td><td dir="auto">Centrim</td><td dir="auto">10/ 1 Caps</td></tr>
+<tr><td dir="auto">فاصوليا بيضاء و خضراء</td><td dir="auto">كابوتشة</td></tr>
+<tr><td dir="auto">ترمس / ملوخية</td><td dir="auto">حمص</td></tr>
+<tr><td dir="auto">بروكلى / عدس</td><td dir="auto">جزر</td><td dir="auto">41/100gm</td><td dir="auto">ايروويك</td></tr>
+<tr><td dir="auto">بسلة / كوسا</td></tr>
+<tr><td dir="auto">قرنبيط / بقدونس</td></tr>
+</table>
+<hr style="height:0.1px; border-top: 0.1px solid yellow;">
+<table class="table mind other-data-table">
+<tr><td dir="auto"><span class="plain-cell">Body Analsys</span></td><td dir="auto"><a href="#tab-clothes" class="tab-jump" data-tab="tab-clothes">Cloths</a></td><td dir="auto"><a href="#tab-advise" class="tab-jump" data-tab="tab-advise">نصائح</a></td></tr>
+<tr><td dir="auto">النسب اليومية gm</td><td dir="auto"><span class="plain-cell">كٌلي</span></td><td dir="auto"><a href="#tab-sports" class="tab-jump" data-tab="tab-sports">Sport</a></td></tr>
+<tr><td dir="auto">Protein</td><td dir="auto">1.5</td></tr>
+<tr><td dir="auto">Ca كالسيوم</td><td dir="auto">1.5</td></tr>
+<tr><td dir="auto">Na صوديوم</td><td dir="auto">يفضل اقل من 2 جم</td></tr>
+<tr><td dir="auto">K بوتاسيوم</td><td dir="auto">4.7</td></tr>
+<tr><td dir="auto">Ph فسفور</td><td dir="auto">2</td></tr>
+<tr><td dir="auto">Mg مغانسيوم</td><td dir="auto">0.4</td></tr>
+<tr><td dir="auto">Carbohydrates</td></tr>
+<tr><td dir="auto">Fats</td></tr>
+<tr><td dir="auto">Weight (W) X gm</td></tr>
+</table>
+</section>
+<section id="tab-freelaning" class="sheet-panel" data-label="Freelaning">
+<table class="table mind">
+<tr><th dir="auto"><a href="https://www.upwork.com/">Up Work</a></th><th dir="auto"><a href="https://www.freelancer.com/">Freelancer</a></th><th dir="auto"><a href="https://www.fiverr.com/">Fiverr</a></th><th dir="auto"><a href="https://www.guru.com/">Guru</a></th><th dir="auto"><a href="https://www.toptal.com/">Toptal</a></th><th dir="auto"><a href="https://www.crowded.com/">crowded</a></th><th dir="auto"><a href="https://worxmart.ai/">Worxmart</a></th><th dir="auto"><a href="#tab-0" class="tab-jump" data-tab="tab-0">Back</a></th></tr>
+<tr><th dir="auto"><a href="https://jooble.org/">Jooble</a></th><th dir="auto"><a href="https://www.flexjobs.com/">Flex Jobs</a></th><th dir="auto"><a href="https://www.peopleperhour.com/">People/Hour</a></th><th dir="auto"><a href="https://bestcompany.com/">Best Company</a></th><th dir="auto"><a href="https://www.facebook.com/groups/odesk.egypt/">Upwork Egypt</a></th></tr>
+<tr><th dir="auto"><a href="https://khamsat.com/">خمسات</a></th><th dir="auto"><a href="https://mostaql.com/">مستقل</a></th><th dir="auto"><a href="http://www.freelanceme.net/">Freelance Me</a></th></tr>
+<tr><th dir="auto">Freelancer People</th></tr>
+<tr><th dir="auto"><a href="https://www.youtube.com/@learnwithmarie6826">Learn With Marie</a></th><th dir="auto"><a href="https://www.youtube.com/@WalidTaha/videos">وليد طه</a></th><th dir="auto"><a href="https://www.youtube.com/c/fekraa/videos">فكرة صهيب الدسوقي</a></th><th dir="auto"><a href="https://www.youtube.com/@Mahmoudkstudio/videos">محمود خالد</a></th></tr>
+<tr><th dir="auto"><a href="https://www.tiktok.com/@learnwithmarie">Learn With Marie TIKTOK</a></th><th dir="auto"><a href="https://www.youtube.com/@mofirwana/videos">Mounis Firwana</a></th><th dir="auto"><a href="https://www.youtube.com/@aboel3abakra/videos">أبو العباقره</a></th></tr>
+</table>
+</section>
+<section id="tab-advise" class="sheet-panel" data-label="Advise">
+<table class="table mind other-data-table">
+<tr><td dir="auto">الاكل</td><td dir="auto">النوم و الرياضة</td><td dir="auto"><a href="#tab-food" class="tab-jump" data-tab="tab-food">Back</a></td></tr>
+</table>
+<hr style="height:0.1px; border-top: 0.1px solid yellow;">
+<table class="table mind other-data-table">
+<tr><td dir="auto">الاكل ببطئ الترتيب ( شوربة دافية ، سلطات ، الطبق الرئيسي )</td><td dir="auto">مواعيد النوم ( 6 س ) من (11) الي (5)</td></tr>
+</table>
+<hr style="height:0.1px; border-top: 0.1px solid yellow;">
+<table class="table mind other-data-table">
+<tr><td dir="auto">كميات متواضعة من الدهون الصحية، مثل زيت الزيتون والزيوت النباتية والأفوكادو والمكسرات وزبدة الجوز وزيوت الجوز.</td><td dir="auto">ممارسة الرياضة لمدة لا تقل عن 60 دقيقة في المرة لضمان حرق الدهون</td><td dir="auto"><a href="https://www.youtube.com/@DrWaadAminFitnessNutritionist/videos">Dr Waad Amin - Fitness Nutritionist</a></td></tr>
+</table>
+<hr style="height:0.1px; border-top: 0.1px solid yellow;">
+<table class="table mind other-data-table">
+<tr><td dir="auto">إضافة البروتين بشكل خاص إلى وجبة الإفطار، لأنه سيساعد على الشعور بالشبع لفترة أطول، بما يسهل مقاومة الرغبة في تناول الأطعمة عالية السعرات الحرارية والدهون حتى يحين موعد الوجبة التالية</td><td dir="auto">ممارسة الرياضة صباحاً علي معدة فارغة أو بعد الاكل ب 1.5 ساعة</td></tr>
+</table>
+<hr style="height:0.1px; border-top: 0.1px solid yellow;">
+<table class="table mind other-data-table">
+<tr><td dir="auto">مشتقات الحليب قليلة الدسم واللحوم والدواجن خفيفة الدهن بكميات محدودة</td><td dir="auto">شرب المياه قبل الأكل و اثناء التمرين</td></tr>
+</table>
+<hr style="height:0.1px; border-top: 0.1px solid yellow;">
+<table class="table mind other-data-table">
+<tr><td dir="auto">تسخين الجسم و رفع درجة الحرارة و تمارين اطالة قبل التمرين</td></tr>
+</table>
+<hr style="height:0.1px; border-top: 0.1px solid yellow;">
+<table class="table mind other-data-table">
+<tr><td dir="auto"><a href="https://www.youtube.com/watch?v=8bYsnve8AYc">ايه هايحصل في جسمك لو بدلت السكر والدقيق بنشويات صحية</a></td></tr>
+</table>
+<hr style="height:0.1px; border-top: 0.1px solid yellow;">
+<table class="table mind other-data-table">
+<tr><td dir="auto">للحفاظ علي الكلي</td></tr>
+<tr><td dir="auto">التحكم و الحفاظ علي</td><td dir="auto">ممنوعات</td><td dir="auto">التقليل من تناول</td><td dir="auto">الاكثار من</td></tr>
+<tr><td dir="auto">مستوي السكر في الدم</td><td dir="auto">التدخين</td><td dir="auto">الادوية</td><td dir="auto">تناول الثوم</td><td dir="auto">شرب المياه</td></tr>
+<tr><td dir="auto">مراقبة ضغط الدم</td><td dir="auto">المخدرات</td><td dir="auto">الملح</td><td dir="auto">تناول البصل</td><td dir="auto">عصير الليمون</td></tr>
+<tr><td dir="auto">الوزن المثالي</td><td dir="auto">الكحوليات</td><td dir="auto">الفوسفور</td><td dir="auto">تناول القرنبيط</td><td dir="auto">زيت الزيتون</td></tr>
+<tr><td dir="auto">ممارسة الرياضة</td><td dir="auto">الصودا</td><td dir="auto">الموالح و المخللات</td><td dir="auto">بياض البيض</td><td dir="auto">أوميجا 3</td></tr>
+<tr><td dir="auto">النوم و الراحة الجسدية في الليل</td><td dir="auto">اللحوم و البروتينات علي حساب الخضراوات</td><td dir="auto">الجرجير</td></tr>
+<tr><td dir="auto">التفاح</td></tr>
+<tr><td dir="auto">الفلفل الحلو</td></tr>
+</table>
+</section>
+<section id="tab-clothes" class="sheet-panel" data-label="Clothes">
+<table class="table mind other-data-table">
+<tr><td dir="auto">Categoriy</td><td dir="auto">Description</td><td dir="auto">Summary</td><td dir="auto">Unit</td><td dir="auto">Types</td><td dir="auto">Measure</td><td dir="auto">Model</td><td dir="auto">Notes</td><td dir="auto"><a href="#tab-food" class="tab-jump" data-tab="tab-food">Back</a></td></tr>
+<tr><td dir="auto">General Advice</td><td dir="auto"><a href="https://www.youtube.com/shorts/O1XYYla_6Kg">ازاي تحافظ علي اللبس</a></td><td dir="auto">الابيض بتنقعه من بليل في مسحوق + خل ابيض و تغسله لوحده</td><td dir="auto">Upper</td><td dir="auto">Undershirt</td><td dir="auto">XL (4)</td><td dir="auto">Cottonil</td></tr>
+<tr><td dir="auto">انما الاسود بتستخدم برسيل جيل و تبعده عن الشمس علشان بيبهت</td><td dir="auto">T-Shirts</td><td dir="auto">XL</td></tr>
+<tr><td dir="auto">Shirts</td><td dir="auto">44</td><td dir="auto">Venteal</td><td dir="auto">Slim Fit</td><td dir="auto"><span class="plain-cell">Good Suit</span></td></tr>
+<tr><td dir="auto">Pants</td><td dir="auto">Jeans</td><td dir="auto">3 XL</td><td dir="auto">Prefer More Licra cuz : relax movement</td></tr>
+<tr><td dir="auto">شيروال</td></tr>
+<tr><td dir="auto">Jeans</td><td dir="auto"><a href="https://www.youtube.com/shorts/8x0ugSZJlEM">انواع البنطلونات الجينس</a></td><td dir="auto">عدم الغسيل كتير + عدم استخدام مرحلة العصر</td><td dir="auto">قماش</td></tr>
+<tr><td dir="auto"><a href="https://www.youtube.com/watch?v=8NuaKMG5b7g">الحفاظ علي البنطلون الجينس</a></td><td dir="auto">لما تتيجي تغسله اقلبه من جوه علشان ميبهتش</td><td dir="auto">Shoes</td><td dir="auto">كوتش</td><td dir="auto">43:45:00</td></tr>
+<tr><td dir="auto">يغسل في طبق عادي بميه ساقعة يتنشر بليل افضل</td><td dir="auto">جزمة</td></tr>
+<tr><td dir="auto">تقصير البنطلون لغاية الكعب</td></tr>
+<tr><td dir="auto">Perfume</td><td dir="auto"><a href="https://www.youtube.com/shorts/xnPC9vo_2D0">انواع العطور</a></td><td dir="auto">فلوجرس</td><td dir="auto"><a href="https://www.youtube.com/@mekawi">ميكاوي</a></td><td dir="auto">Pants Types</td></tr>
+<tr><td dir="auto"><a href="https://www.youtube.com/@TurboMisr/videos">تربو مصر</a></td></tr>
+</table>
+<hr style="height:0.1px; border-top: 0.1px solid yellow;">
+<table class="table mind other-data-table">
+<tr><td dir="auto">chinos pants</td></tr>
+<tr><td dir="auto">black denim pants</td></tr>
+</table>
+<hr style="height:0.1px; border-top: 0.1px solid yellow;">
+<table class="table mind other-data-table">
+<tr><td dir="auto">Glasses</td><td dir="auto"><a href="https://www.youtube.com/shorts/TDez7PKID5U">النظارة</a></td></tr>
+</table>
+<hr style="height:0.1px; border-top: 0.1px solid yellow;">
+<table class="table mind other-data-table">
+<tr><td dir="auto">Fit Types</td></tr>
+<tr><td dir="auto">Relax Fit</td><td dir="auto">Regular Fit</td><td dir="auto">Slim Fit</td></tr>
+<tr><td dir="auto">Relax Fit</td><td dir="auto">Straight</td><td dir="auto">Slim Fit</td></tr>
+</table>
+</section>
+<section id="tab-sports" class="sheet-panel" data-label="Sports">
+<table class="table mind other-data-table">
+<tr><td dir="auto">Exercises</td><td dir="auto">Actual Duration</td><td dir="auto">Expected Duration</td><td dir="auto">Counter</td><td dir="auto">Groups</td><td dir="auto">Weight</td><td dir="auto"><a href="#tab-food" class="tab-jump" data-tab="tab-food">Back</a></td></tr>
+<tr><td dir="auto">Walking</td><td dir="auto">30 min</td><td dir="auto">30 min</td><td dir="auto">-</td><td dir="auto">2</td><td dir="auto">-</td></tr>
+<tr><td dir="auto">Bar</td><td dir="auto">-</td><td dir="auto">-</td><td dir="auto">15</td><td dir="auto">3</td><td dir="auto">؟</td></tr>
+<tr><td dir="auto">Dumble</td><td dir="auto">-</td><td dir="auto">-</td><td dir="auto">15</td><td dir="auto">3</td><td dir="auto">؟</td></tr>
+<tr><td dir="auto">Bike</td><td dir="auto">15 min</td><td dir="auto">15 min</td><td dir="auto">-</td><td dir="auto">-</td><td dir="auto">-</td></tr>
+<tr><td dir="auto">Push Up</td><td dir="auto">-</td><td dir="auto">-</td><td dir="auto">15</td><td dir="auto">3</td><td dir="auto">-</td></tr>
+<tr><td dir="auto">Pull Up</td><td dir="auto">-</td><td dir="auto">-</td><td dir="auto">15</td><td dir="auto">3</td><td dir="auto">-</td></tr>
+<tr><td dir="auto">ABS</td><td dir="auto">-</td><td dir="auto">-</td><td dir="auto">50</td><td dir="auto">2</td><td dir="auto">-</td></tr>
+</table>
+<hr style="height:0.1px; border-top: 0.1px solid yellow;">
+<table class="table mind other-data-table">
+<tr><td dir="auto"><a href="https://www.youtube.com/@RamyAdel">رامي عادل</a></td></tr>
+<tr><td dir="auto"><a href="https://www.youtube.com/@moamenmaher/videos">Moamen Maher</a></td></tr>
+<tr><td dir="auto"><a href="https://www.youtube.com/@muscleclinicpt/videos">muscle clinic</a></td></tr>
+<tr><td dir="auto"><a href="https://www.facebook.com/gymboo1st/?locale=ar_AR">Gym Post</a></td></tr>
+<tr><td dir="auto"><a href="https://www.youtube.com/@MOSHREDDEDTV/videos">محمد عواد</a></td></tr>
+</table>
+</section>
+<section id="tab-home" class="sheet-panel" data-label="Home">
+<table class="table mind">
+<tr><th dir="auto"><a href="https://www.shmff.gov.eg/wps/portal/MFF/Home/!ut/p/z1/04_Sj9CPykssy0xPLMnMz0vMAfIjo8zizRwtzDwsTAx9LMIMLAwcQ42DDMM8fYwN3M30wwkpiAJKG-AAjgZA_VFgJXAT_H2DTQ0cDf2Dg41M3A3cnY2hCvCYEZxYpF-QG2GQZeKoCAC5BG0u/dz/d5/L2dJQSEvUUt3QS80TmxFL1o2XzZBODZIODQxTDhWMDgwQVUzUjFWSUwzMEc2/">صندوق الإسكان الاجتماعي ودعم التمويل العقاري</a></th><th dir="auto"><a href="https://www.facebook.com/SHMFFEG">صندوق الإسكان الاجتماعي ودعم التمويل العقاري |FB</a></th><th dir="auto"><a href="https://www.semsarmasr.com/">سمسار مصر</a></th></tr>
+<tr><th dir="auto"><a href="https://aleqaria.com.eg/">العقارية</a></th><th dir="auto"><a href="https://aqarmap.com.eg/ar">عقار ماب</a></th><th dir="auto"><a href="https://www.facebook.com/EgyptianMinistyOfHousing">وزارة الإسكان والمرافق والمجتمعات العمرانية | فيسبوك</a></th></tr>
+<tr><th dir="auto"><a href="https://www.facebook.com/MohamedAbdelNasser74">محمد عبدالناصر|FB</a></th><th dir="auto"><a href="https://www.facebook.com/ehabdarwish36">أطروحات هيئة المجتمعات العمرانية الجديدة</a></th><th dir="auto"><a href="https://www.facebook.com/profile.php?id=100067989895541">مشروعات هيئة المجتمعات العمرانية الجديدة</a></th></tr>
+<tr><th dir="auto"><a href="https://www.facebook.com/groups/285238622324163/?locale=ar_AR">شركات عقارية سيئة السمعة</a></th></tr>
+<tr><th dir="auto"><a href="https://www.youtube.com/@samirsuleiman/videos">سوق عقارات فيصل والهرم [samirsuleiman]</a></th><th dir="auto"><a href="https://www.youtube.com/channel/UCJLF9U6vjPMxbgwQPxe6mlw/videos">محمد عبدالناصر</a></th></tr>
+<tr><th dir="auto"><a href="https://www.youtube.com/channel/UC7i1WDNbbKbjWY4OIGCst8w/videos">عقارك هنا || يوتيوب</a></th><th dir="auto"><a href="https://www.youtube.com/channel/UC68MAMp5g8Lft48Knm3pheg/videos">عمرو ذكي والاسكان</a></th><th dir="auto"><a href="https://www.youtube.com/@user-rn8fq2xr8w/videos">شقق رخيصه في الخصوص والقاهره</a></th></tr>
+<tr><th dir="auto"><a href="https://www.youtube.com/@hanyelkhamisi/videos">كلام فى المفيد</a></th></tr>
+<tr><th dir="auto"><a href="https://www.facebook.com/groups/830399293979582/posts/1901916286827872/">شقق الخصوص ايجار قديم [830399293979582]</a></th><th dir="auto"><a href="https://www.facebook.com/groups/4388420047935686/">شقق الخصوص [4388420047935686]</a></th><th dir="auto"><a href="https://www.facebook.com/groups/687506725836805/">شقق رخيصه في الخصوص [687506725836805]</a></th></tr>
+<tr><th dir="auto"><a href="https://www.facebook.com/groups/2843509115887407/">شقق تمليك ٢٠٠ ألف [2843509115887407]</a></th><th dir="auto"><a href="https://www.facebook.com/groups/943068922832757/?notif_id=1677584840074067&amp;notif_t=group_r2j_approved&amp;ref=notif">شقق مفروشه للايجار فيصل والهرم [943068922832757]</a></th><th dir="auto"><a href="https://www.facebook.com/groups/229042604342283/">شقق تمليك بمقدم/قسط [229042604342283]</a></th><th dir="auto"><a href="https://www.facebook.com/groups/4562086197178406/">شقق تمليك للبيع في عين شمس والف مسكن [4562086197178406]</a></th></tr>
+<tr><th dir="auto"><a href="https://www.facebook.com/groups/1651864581497187/?notif_id=1676920546287217&amp;notif_t=group_r2j_approved&amp;ref=notif">شقق فيصل والهرم للبيع [1651864581497187]</a></th><th dir="auto"><a href="https://www.facebook.com/groups/360429968016346">شقق قانون قديم [360429968016346]</a></th><th dir="auto"><a href="https://www.facebook.com/groups/1029502674631019/">شقق مفروشة للايجار بالقاهرة [1029502674631019]</a></th></tr>
+</table>
+<hr style="height:0.1px; border-top: 0.1px solid yellow;">
+<table class="table mind">
+<tr><th dir="auto">Name</th><th dir="auto">Adreess</th><th dir="auto">Phone Number</th><th dir="auto">Other</th></tr>
+<tr><th dir="auto">كونتكت</th></tr>
+<tr><th dir="auto">مجموعة هيثم الرفاعي</th></tr>
+<tr><th dir="auto">النيل</th></tr>
+<tr><th dir="auto">الأولى تعمير</th></tr>
+<tr><th dir="auto">الأهلي للتمويل</th></tr>
+<tr><th dir="auto">آرتشر فاينانس للتمويل</th></tr>
+<tr><th dir="auto">المصرفية للتمويل</th></tr>
+</table>
+<hr style="height:0.1px; border-top: 0.1px solid yellow;">
+<table class="table mind">
+<tr><th dir="auto">اسم</th><th dir="auto">عنوان</th><th dir="auto">محمول 1</th><th dir="auto">محمول 2</th><th dir="auto">محمول 3</th></tr>
+<tr><th dir="auto">مكتب العمدة للعقارات</th><th dir="auto">10 ش سليمان نور الدين العشرين .. فيصل.. جيزة مصـر</th><th dir="auto">1227504373</th><th dir="auto">1023409495</th><th dir="auto">1E+09</th></tr>
+<tr><th dir="auto">مكتب العمدة للعقارات</th><th dir="auto">10 ش سليمان نور الدين العشرين .. فيصل.. جيزة مصـر</th><th dir="auto">1028358685</th><th dir="auto">1221416005</th></tr>
+<tr><th dir="auto"><a href="https://www.facebook.com/profile.php?id=100077749291558">ابو حمزة</a></th><th dir="auto">المرج - الخصوص - اسبيكو</th><th dir="auto">1125519116</th></tr>
+</table>
+<hr style="height:0.1px; border-top: 0.1px solid yellow;">
+<table class="table mind">
+<tr><th dir="auto">Advises</th></tr>
+<tr><th dir="auto">لازم اتاكد ان العمارة مبنية علي ارض مترخصة</th></tr>
+<tr><th dir="auto">الارض ملك لواحد ولا لعدة اشخاص</th></tr>
+<tr><th dir="auto">و عليها منازعة قضائية ولا لأ</th></tr>
+<tr><th dir="auto">التأكد من رخصة مباني للعمارة و عدد ادوار المرصح ليها للبناء</th></tr>
+<tr><th dir="auto">العقد الخاص بالشقة</th></tr>
+<tr><th dir="auto">يحتوي علي ثمن الشقة</th></tr>
+<tr><th dir="auto">مواصفات الشقة</th></tr>
+<tr><th dir="auto">اسماء اصحاب الشقة</th></tr>
+<tr><th dir="auto">عند سداد المبلغ بالكامل يجب التوقيع هذا في العقد</th></tr>
+<tr><th dir="auto">لازم صورة من كل اوراق الارض و الرخصة</th></tr>
+<tr><th dir="auto">في شرط جزائي في حين الاختلاف علي امر ما زي التاخير</th></tr>
+</table>
+<hr style="height:0.1px; border-top: 0.1px solid yellow;">
+<table class="table mind">
+<tr><th dir="auto"><a href="https://www.youtube.com/watch?v=pER0VDolayk">قبل ما تشترى شقة اسمع هذه النصائح حتى لا تندم وقت لا ينفع الندم</a></th></tr>
+</table>
+</section>
+<section id="tab-law" class="sheet-panel" data-label="Law">
+<table class="table mind">
+<tr><th dir="auto"><a href="https://elqanon.com/">القانون</a></th><th dir="auto"><a href="https://www.youtube.com/channel/UCSETURskbdDj7woHJqspTDQ/videos">مايكل بساده</a></th><th dir="auto"><a href="https://www.youtube.com/channel/UCFgK_2UFe8NVCHVsJudkcvw/videos">قانون بالعربى</a></th><th dir="auto"><a href="https://www.youtube.com/channel/UCcBx6auHZO0cpf16kAgc4Rw/videos">استشارات قانونية 1</a></th><th dir="auto"><a href="https://www.youtube.com/channel/UCIdBmzMY7O10XlTDVX9nDOA/videos">الاستشارات القانونيه 2</a></th><th dir="auto"><a href="https://www.laweg.net/Default.aspx?action=HP">مكتب احمد قناوي</a></th><th dir="auto"><a href="https://www.youtube.com/@user-uo2kl9qd7w/videos">كبسولات قانونية</a></th><th dir="auto"><a href="https://drive.google.com/file/d/1lu9wOYZHP7EDF5fO6OAfWFhRR0d0Fd6k/view?usp=sharing">قانون العمل</a></th></tr>
+<tr><th dir="auto"><a href="https://www.egypt.gov.eg/arabic/laws/download/Constitution_2014.pdf">الدستور المصري</a></th><th dir="auto"><a href="https://www.facebook.com/groups/1432743533609453">المستشار القانونى اون لاين</a></th><th dir="auto"><a href="https://www.youtube.com/@user-oz8mi7be9k/videos">المستشار القانونى اون لاين</a></th><th dir="auto"><a href="https://www.youtube.com/@avocatobelal/videos">المستشار القانونى اون لاين</a></th><th dir="auto"><a href="https://www.youtube.com/@Egyptian-Bar-Association/videos">نقابة المحاميين</a></th></tr>
+</table>
+</section>
+<section id="tab-jobs" class="sheet-panel" data-label="Jobs">
+<table class="table mind">
+<tr><th dir="auto"><span class="plain-cell">Tech Comp.</span></th><th dir="auto"><span class="plain-cell">شركات (عامة)</span></th><th dir="auto"><span class="plain-cell">[Training]</span></th><th dir="auto"><a href="https://wuzzuf.net/jobs/egypt">Wuzzuf</a></th><th dir="auto"><a href="https://www.msrjob.com/">وظائف مصرية</a></th><th dir="auto"><a href="https://www.bayt.com/en/egypt">Bayt</a></th><th dir="auto"><a href="https://www.egycareers.com/">Egy Careers</a></th><th dir="auto"><a href="#tab-0" class="tab-jump" data-tab="tab-0">Back</a></th></tr>
+<tr><th dir="auto"><a href="https://i-need.dev/">Need Dev</a></th><th dir="auto"><a href="https://eg.expertini.com/jobs">Expertini</a></th><th dir="auto"><a href="https://egypt.tanqeeb.com/ar">تنقيب</a></th><th dir="auto"><a href="https://www.seek.com.au/jobs/in-egypt">Seek</a></th><th dir="auto"><a href="https://jobsindeep.com/">Jobs IN Deep</a></th><th dir="auto"><a href="https://www.al7arefa.com/ar/">الحريفة</a></th><th dir="auto"><a href="https://www.goodfirms.co/">Good Firms</a></th><th dir="auto"><a href="https://www.momkenforher.com/">https://www.momkenforher.com</a></th></tr>
+<tr><th dir="auto"><a href="https://www.jobzella.com/">Jobzella</a></th><th dir="auto"><a href="https://eg.indeed.com/?from=gnav-jobsearch--jasx">indeed</a></th><th dir="auto"><a href="https://www.glassdoor.com/index.htm">Glassdoor</a></th><th dir="auto"><a href="https://www.waziftakherenow.com/">وظيفتك هنا</a></th><th dir="auto"><a href="https://forasna.com/">فرصنا</a></th><th dir="auto"><a href="https://www.freeejobs.com/">Free Jobs</a></th><th dir="auto"><a href="https://www.careerjet.com.eg/jobs-in-egypt-113532.html?p=2">Career Jet</a></th><th dir="auto"><a href="http://www.shaghalni.com/">www.shaghalni.com</a></th></tr>
+<tr><th dir="auto"><a href="https://jobsindelta.com/">Jobs IN Delta</a></th><th dir="auto"><a href="https://www.facebook.com/Jobeexjobs">Jobeex</a></th><th dir="auto"><a href="https://jobmaster.jobmastergroup.com/">Job Master G</a></th><th dir="auto"><a href="https://www.pgcareers.com/search-jobs?ascf=%5b%7b%27key%27:%27custom_fields.Language%27,%27value%27:%27English%27%7d,%5d&amp;alp=357994&amp;alt=2">pgcareers</a></th><th dir="auto"><a href="https://www.facebook.com/ShaghalniOfficial">شغلني</a></th><th dir="auto"><a href="https://ngos-hub.com/">Ngos Hub</a></th><th dir="auto"><a href="https://jobs.caoa.gov.eg/">الوظائف الحكومية</a></th></tr>
+<tr><th dir="auto"><a href="https://www.facebook.com/iCareerEgy">i Career Egy</a></th><th dir="auto"><a href="https://www.facebook.com/yallawork.ngo">Yalla Work</a></th><th dir="auto"><a href="https://pillars-eg.com/">Pillars</a></th><th dir="auto"><a href="https://drjobs.ae/en/egypt/jobs">Dr Jobs</a></th><th dir="auto"><a href="https://www.men7h.com/">موقع منحة</a></th><th dir="auto"><a href="https://muwuzzuf.com/en">Muwuzzuf</a></th><th dir="auto">[Dev.Data]</th></tr>
+<tr><th dir="auto"><a href="https://www.facebook.com/profile.php?id=100084487613234">سلسبيل السنهوري</a></th><th dir="auto"><a href="https://www.facebook.com/andrewashraf.me">اندرو اشرف</a></th><th dir="auto"><a href="https://www.facebook.com/nour.koko.125">محمد سلامة</a></th><th dir="auto"><a href="https://www.manpower.gov.eg/">وزارة القوي العاملة</a></th><th dir="auto"><a href="https://gbs-jobs.com/">GBS</a></th><th dir="auto"><a href="http://www.ibsns.com/">IBS</a></th><th dir="auto"><span class="plain-cell">دليل شركات</span></th></tr>
+</table>
+<hr style="height:0.1px; border-top: 0.1px solid yellow;">
+<table class="table mind">
+<tr><th dir="auto">Name</th><th dir="auto">Manager</th><th dir="auto">Address</th><th dir="auto">District</th><th dir="auto">Ph1</th><th dir="auto">Ph2</th><th dir="auto">Notes1</th><th dir="auto">Notes2</th></tr>
+<tr><th dir="auto">المونتال</th></tr>
+<tr><th dir="auto">معرض الحمد</th><th dir="auto">ابو طه</th><th dir="auto">ش صلاح الاسيوطي سوق المهاجرين</th><th dir="auto">عين شمس الشرقية</th><th dir="auto">01151751093</th><th dir="auto">01126654268</th></tr>
+</table>
+<hr style="height:0.1px; border-top: 0.1px solid yellow;">
+<table class="table mind">
+<tr><th dir="auto">سباكة و ادوات صحية</th></tr>
+<tr><th dir="auto">صابر فهيم 1</th><th dir="auto">صابر</th><th dir="auto">11 الظاهر</th><th dir="auto">الفجالة</th><th dir="auto">01282637854</th><th dir="auto">25898039</th><th dir="auto">الخلاطات و الدش و غيره</th><th dir="auto">رخيص و كويس</th></tr>
+<tr><th dir="auto">صابر فهيم 2</th><th dir="auto">سوق المهاجرين ش حليمة السعدية</th><th dir="auto">عين شمس الشرقية</th><th dir="auto">رخيص و كويس</th></tr>
+<tr><th dir="auto">الخواجة</th><th dir="auto">الفجالة</th><th dir="auto">الفجالة</th><th dir="auto">لقيت عنده الوحدة</th><th dir="auto">رخيص و كويس</th></tr>
+<tr><th dir="auto">إخوان مقار</th><th dir="auto">الفجالة</th><th dir="auto">الفجالة</th><th dir="auto">01282242361</th><th dir="auto">01279009380</th><th dir="auto">القاعدة اللاصقة في الحيطة</th><th dir="auto">رخيص و كويس</th></tr>
+</table>
+<hr style="height:0.1px; border-top: 0.1px solid yellow;">
+<table class="table mind">
+<tr><th dir="auto">معرض البطل الروماني</th><th dir="auto">ايمن</th><th dir="auto">15 ش محمد حسانين - سوق المهاجرين</th><th dir="auto">عين شمس الشرقية</th><th dir="auto">01208028714</th><th dir="auto">01208125414</th></tr>
+<tr><th dir="auto">الشربيني</th><th dir="auto">شربيني</th><th dir="auto">ش نجيب اسكندر - سوق المهاجرين</th><th dir="auto">عين شمس الشرقية</th><th dir="auto">01221825278</th><th dir="auto">01120204424</th></tr>
+</table>
+<hr style="height:0.1px; border-top: 0.1px solid yellow;">
+<table class="table mind">
+<tr><th dir="auto"><a href="https://www.facebook.com/groups/cseknowledgeexchange">CSE know</a></th><th dir="auto"><a href="https://www.facebook.com/groups/314004286793745">Internships &amp; Full-Time [314004286793745]</a></th><th dir="auto"><a href="https://www.facebook.com/groups/463038787444078">Intern-s/Training</a></th><th dir="auto"><a href="https://www.egyincs.me/">منح egyincs</a></th><th dir="auto"><a href="https://www.facebook.com/internmenow2020">intern me now</a></th><th dir="auto"><a href="0%20Excel%20SRC%20Files/333/NTI/iti.html">ITI</a></th><th dir="auto"><a href="0%20Excel%20SRC%20Files/333/NTI/nti.html">NTI</a></th></tr>
+<tr><th dir="auto"><a href="https://egfwd.com/">EG-FWD</a></th><th dir="auto"><a href="https://www.facebook.com/groups/FCISGraduateGroup">FCIS Graduate</a></th><th dir="auto"><a href="https://millionrowad.com/">Million Rowad</a></th><th dir="auto"><a href="http://techleaders.eg/">TECH Leaders</a></th><th dir="auto"><a href="https://eduhub21.com/">Edu Hub 21</a></th><th dir="auto"><a href="https://assess.sovaonline.com/hub/?ar=eNoBsABP_84CZZsEw2cT_eL0lv9k67svWuYqmMx7QEXe4QtavJXfTRtkVX3sz1uXETWS-hYGbqvqhEmJxIP-5-RQ1_1O5HP7hLlCvmupEhLUZqR1lOkWAUHtu2pEZojcq4uTL71lnMKG6MshdwSs7nJ2DpnelCBRKBuOrGej7dKpCseMXOwZ-vQXfCwhnMOVwiIHxweiWV_sJA7XovenneiJnZceBTUUFoGrD6Az47UIIP2FU1KMUJZaTQ==">sova online</a></th><th dir="auto"><a href="https://www.facebook.com/AMIT.Learning">AMIT.Learning</a></th></tr>
+<tr><th dir="auto"><a href="http://techleaders.eg/aal">TECH Leaders AAL</a></th><th dir="auto"><a href="https://www.facebook.com/groups/402958410979164">TECH Leaders</a></th></tr>
+</table>
+<hr style="height:0.1px; border-top: 0.1px solid yellow;">
+<table class="table mind">
+<tr><th dir="auto"><a href="https://www.egycompanies.com/">دليل الشركات</a></th></tr>
+</table>
+<hr style="height:0.1px; border-top: 0.1px solid yellow;">
+<table class="table mind">
+<tr><th dir="auto">Name</th><th dir="auto">Location</th><th dir="auto">E-mail</th><th dir="auto">Phone</th><th dir="auto">Filed</th></tr>
+<tr><th dir="auto"><a href="https://www.sts-egypt.com/">STS Egypt</a></th><th dir="auto">Heliopolis, Cairo</th><th dir="auto"><a href="mailto:info@sts-egypt.com">info@sts-egypt.com</a></th><th dir="auto">1153332210</th><th dir="auto"><a href="https://www.facebook.com/marketplace">Marketplace</a></th><th dir="auto"><a href="https://my.opensooq.com/">Open Sooq</a></th></tr>
+<tr><th dir="auto"><a href="https://inovaeg.com/jobs">Inova EG</a></th><th dir="auto">Alex</th><th dir="auto"><a href="https://www.dubizzle.com.eg/">Dubizzle</a></th><th dir="auto"><a href="https://eg.waseet.net/ar">Waseet</a></th></tr>
+<tr><th dir="auto"><a href="https://www.gizasystemscareers.com/en">Giza Systems</a></th><th dir="auto"><a href="https://www.bezaat.com/egypt/cairo">Bezaat</a></th><th dir="auto"><a href="https://www.amazon.eg/">Amazon EG</a></th></tr>
+<tr><th dir="auto"><a href="https://valeo.taleo.net/careersection/link/default.ftl?lang=en">Valeo</a></th><th dir="auto">New Cairo, Cairo</th><th dir="auto"><a href="https://www.jumia.com.eg/ar">Jumia</a></th></tr>
+<tr><th dir="auto"><a href="https://dell.wd1.myworkdayjobs.com/en-US/External">Dell1</a></th><th dir="auto">Multi</th></tr>
+<tr><th dir="auto"><a href="https://jobs.dell.com/location/egypt-jobs/375/357994/2">Dell2</a></th><th dir="auto">Multi</th></tr>
+<tr><th dir="auto"><a href="https://www.ibm.com/careers/us-en/search/?filters=primary_country:EG">IBM</a></th><th dir="auto">Multi</th></tr>
+<tr><th dir="auto"><a href="https://e.huawei.com/en/talent/portal/#/">Huawei</a></th><th dir="auto">Multi</th></tr>
+<tr><th dir="auto"><a href="http://proartconsulting.net/careers/">http://proartconsulting.net/careers/</a></th><th dir="auto">Multi</th></tr>
+</table>
+<hr style="height:0.1px; border-top: 0.1px solid yellow;">
+<table class="table mind">
+<tr><th dir="auto"><a href="https://www.facebook.com/web.Developers.Jobs.Egypt">PHP Developer</a></th><th dir="auto">PHP Jobs Ads</th></tr>
+</table>
+<hr style="height:0.1px; border-top: 0.1px solid yellow;">
+<table class="table mind">
+<tr><th dir="auto"><a href="https://secc.org.eg/arabic/pages/default.aspx">SECC</a></th></tr>
+<tr><th dir="auto"><a href="https://tiec.gov.eg/Arabic/Pages/default.aspx">TIEC</a></th></tr>
+<tr><th dir="auto"><a href="https://itida.gov.eg/Arabic/Pages/default.aspx">ITIDA</a></th></tr>
+<tr><th dir="auto"><a href="https://www.facebook.com/Instabug">Instabug</a></th></tr>
+</table>
+<hr style="height:0.1px; border-top: 0.1px solid yellow;">
+<table class="table mind">
+<tr><th dir="auto"><a href="https://www.javatpoint.com/interview-questions-and-answers">interview Q&amp;A</a></th><th dir="auto"><a href="https://www.facebook.com/sou2el3amal">سوء العمل</a></th><th dir="auto"><a href="https://www.thebalancecareers.com/sample-email-job-application-letter-2061608">Sample Email-job-app</a></th><th dir="auto"><span class="plain-cell">Back</span></th></tr>
+<tr><th dir="auto">app.flowcv.com</th><th dir="auto"><a href="https://www.canva.com/templates/?query=cv">canva [ CV Builder ]</a></th></tr>
+<tr><th dir="auto">FLIPPING</th></tr>
+</table>
+<hr style="height:0.1px; border-top: 0.1px solid yellow;">
+<table class="table mind">
+<tr><th dir="auto">تحقق من الشركة هنا</th><th dir="auto"><a href="https://www.facebook.com/groups/402958410979164">اسال هنا عن الشركه</a></th><th dir="auto"><a href="https://www.facebook.com/groups/Dont.Work.Here">Dont.Work.Here [Dont.Work.Here]</a></th><th dir="auto"><a href="https://www.facebook.com/groups/106366560079734/">بلغ عن شركات النصب [106366560079734]</a></th><th dir="auto"><a href="https://www.facebook.com/groups/253221952434585/">Don&#x27;t work there [253221952434585]</a></th></tr>
+<tr><th dir="auto"><a href="https://www.facebook.com/groups/767725120055206">El Client El Nasab</a></th></tr>
+</table>
+<hr style="height:0.1px; border-top: 0.1px solid yellow;">
+<table class="table mind">
+<tr><th dir="auto">Fake Help :(</th><th dir="auto">resume.io</th><th dir="auto">cvfy.app</th><th dir="auto">livecareer.co.uk</th><th dir="auto">zety.com</th></tr>
+<tr><th dir="auto">cvmaker.com</th></tr>
+</table>
+<hr style="height:0.1px; border-top: 0.1px solid yellow;">
+<table class="table mind">
+<tr><th dir="auto"><a href="https://www.carrefouregypt.com/mafegy/ar">Carrefour</a></th><th dir="auto"><a href="https://www.jumia.com.eg/ar">جوميا</a></th><th dir="auto"><a href="https://www.raneen.com/ar">رنين</a></th><th dir="auto"><a href="https://ar.aliexpress.com/">Ali Express</a></th><th dir="auto"><a href="https://riz.shop/">رزق الله</a></th><th dir="auto"><a href="https://ehabcenter.com/">ايهاب سنتر</a></th></tr>
+<tr><th dir="auto"><a href="https://noon.com/egypt-ar">Noon</a></th><th dir="auto"><a href="https://www.valu.com.eg/home">valU</a></th><th dir="auto"><a href="https://www.facebook.com/Al.morshedy">المرشدي</a></th><th dir="auto"><a href="https://homzmart.com/">Homzmart</a></th><th dir="auto"><a href="https://lacasa-egy.com/">Lacasa</a></th><th dir="auto"><a href="https://www.facebook.com/MilanStore4phones">Milan Store</a></th></tr>
+<tr><th dir="auto"><a href="https://www.elarabygroup.com/ar">العربي جروب</a></th></tr>
+</table>
+</section>
+<section id="tab-post" class="sheet-panel" data-label="Post">
+<table class="table mind other-data-table">
+<tr><td dir="auto">الشبع يثقل البدن ويزيل الفطنه ويجذب النوم ويضعف صاحبه عن العباده</td><td dir="auto">&quot;أيها الناس: إنكم لا تنالون ما تُحبون إلا بترك ما تشتهون ، ولا تدركون ما تأمُلون إلا بالصبر على ما تكرهون&quot;</td><td dir="auto">‏لنا قوم لو أسقيناهم العسل المصفى ما ازدادوا فينا إلا بغضًا، ولنا قوم لو قطعناهم إربًا ما ازدادوا فينا إلا حبًا !</td></tr>
+<tr><td dir="auto">من رمى أخاه بذنب، قد تاب إلى الله منه، لم يمت حتى يبتليه الله به</td><td dir="auto">المرض زكاة البدن! كما أن الصدقة زكاة المال، فكل جسم لا يشتكي كمِثل مال لا يُزَكَّى منه.</td></tr>
+<tr><td dir="auto">احذر ممن نقل إليك حديث غيرك ، فإنه سينقل إلى غيرك حديثك</td><td dir="auto">‫كان رسول الله ﷺ سهلًا لا يثقل على الناس ، يجالس الناس ويمازحهم أيامًا لا يعظهم فيها حتى لا يسأموا من كثرة المواعظ،</td><td dir="auto"><a href="https://www.facebook.com/iabdelgawad/posts/pfbid02iPFQQ5XocoxMHLm8JDMCSfi98WvfjsGhDNwuWCfkSmY9vKC64AfgEkY6YL4HUhoQl">&quot;النفس الإنسانية أولى&quot;.. وصايا رئيس لجنة الفتوى الأسبق بالأزهر عن كورونا قبل أيام من رحيله مطالبًا بالبقاء في البيوت</a></td></tr>
+<tr><td dir="auto">أيهُا الناس ! إياكُم والتسويف ؛ فإني سمعتُ بعض الصالحين يقول : نحنُ لا نريدُ أن نموت حتى نتوب ثم لا نتوبُ حتى نموت !</td><td dir="auto">وكان ﷺ لا يُحرِج أحدًا ، إذا أراد أن ينبه على خطأ في جمع من الناس لم يذكر الفاعل باسمه بل قال (ما بال أقوام يفعلون كذا وكذا)،</td><td dir="auto"><a href="https://www.youtube.com/watch?v=i8jl8Lm5yIk">وَإِذْ تَأَذَّنَ رَبُّكُمْ لَئِن شَكَرْتُمْ لَأَزِيدَنَّكُمْ</a></td></tr>
+<tr><td dir="auto">عدة الكريم فعل و تعجيل و عدة اللئيم تسويف و تطويل</td><td dir="auto">وإذا اعتذر له أحد قَبِل عذره وتغافل عنه حتى لو لم يكن عذرًا حقيقيًا، وإذا أراد معاتبة أحد ابتسم له ابتسامة الغاضب فخفف عنه وطأة الكلام،</td></tr>
+<tr><td dir="auto">ابن آدم! إن اللبيب لا يمنعُهُ جِدُّ الليل من جِدُّ النهار ، ولا جِدُّ النهار من جِدُّ الليل، قد لازم الخوفُ قلبه، إلى أن يرحمه رَبُّه</td><td dir="auto">وكان ﷺ يخفف عن الناس في الصلاة ولا يطيل في خطبة الجمعة، وكان لا يطيل على أحد في زيارة أو مجلس، بل يمر مرورًا كريمًا ويتخفف،</td><td dir="auto">People don&#x27;t buy what you do; they buy why you do it and what you do simply proves what you believe. In fact, people will do the things that prove what they believe.</td></tr>
+<tr><td dir="auto">وكان ﷺ طيب الكلام سهل المراس لين الحديث، لا يُعيّر أحدًا أو يحدثه بما يكره .‬</td><td dir="auto">سهل تتناقش معاه ... سهل تطلب منه حاجة ... سهل تكلمه ... سهل ترضيه ... سهل يعذرك . ويجعلك تتعامل معه بتلقائية بدون ما تحسبها كثير . قال ﷺ : ( حُرِّمَ على النار كُلُّ هَيِّنٍ لَيِّنٍ ، سهلٍ، قرِيب من الناس ) هؤلاء هم الودودون الطيبون الذين يألفون ويؤلفون</td></tr>
+<tr><td dir="auto">فى ناس دائما بيدعوا الفقر، وبيدعوا ان حالهم صعب، وبيدعوا إن كل حاجة فى حياتهم ضائعة، ناس يجيبوا اكتئاب، عمرهم مايبشروا، دائما ينفروا، ومنطقهم الغريب هو الخوف من الحسد، دائما كلامه لك شكوى من حاله على غير الحقيقة!! لو خايف من الحسد ( مش عارف على إيه) بس لو خايف يعنى، ماتتكلمش.. انما ماتفضلش تسود الدنيا فى وش اللى قدامك! شوف الحديث ده إنَّ اللهَ تعالى إذا أنعَم على عبدٍ نعمةً، يحبُّ أن يرى أثرَ النِّعمةِ عليه، ويكره البُؤسَ، والتَّباؤسَ، ويُبغِضُ السائلَ الملْحِفَ، ويحبُّ الحييَّ العفيفَ المتعفِّفَ. يعنى ربنا بيكره الناس اللى بتدعى البؤس, متبقاش منهم!!</td></tr>
+</table>
+</section>
+<section id="tab-search" class="sheet-panel" data-label="Search">
+<table class="table mind other-data-table">
+<tr><td dir="auto">Online Courses</td><td dir="auto">Comminty of [x]</td><td dir="auto">@mdo</td></tr>
+<tr><td dir="auto">[x] PDF Summary</td><td dir="auto">What You Need to Know [x]</td><td dir="auto">@fat</td><td dir="auto"><a href="#tab-0" class="tab-jump" data-tab="tab-0">Back</a></td></tr>
+<tr><td dir="auto">Internship</td><td dir="auto">Scheme || Datasheet</td><td dir="auto">@mdo</td></tr>
+<tr><td dir="auto">Training</td><td dir="auto">Free [ card ] Design</td><td dir="auto">[x] Roadmap</td></tr>
+<tr><td dir="auto">Tutorial</td><td dir="auto">WaterMark</td><td dir="auto">Diffrences between { PL1 , PL2 }</td></tr>
+<tr><td dir="auto">[ junior-Senior-fresh ] training sheet</td><td dir="auto">[x] vs [y]</td><td dir="auto">Adv [x] / Dis-of [x]</td></tr>
+<tr><td dir="auto">web development techniques for [x]</td><td dir="auto">year [x] Survey</td><td dir="auto">Busniss[ Science ]</td></tr>
+<tr><td dir="auto">what&#x27;s compiler &amp; interpreter 4 [PL] !?</td><td dir="auto">Couse_Overview</td><td dir="auto">Feasibility study</td></tr>
+<tr><td dir="auto">simple project for [x]</td><td dir="auto">[Name] InfoGraphy</td><td dir="auto">[web development] skill set</td></tr>
+<tr><td dir="auto">best book of [ Field Study ]</td><td dir="auto">حيلة Tricks</td><td dir="auto">Couse_Overview</td></tr>
+<tr><td dir="auto">[x] Disassembling || HandMade</td><td dir="auto">[x] competencies</td><td dir="auto">Dork Generator Software</td></tr>
+<tr><td dir="auto">market salary survey</td><td dir="auto">حيلة Tricks</td><td dir="auto">Crash Course</td></tr>
+<tr><td dir="auto">best book of [ Field Study ]</td><td dir="auto">Dork Generator Software</td></tr>
+<tr><td dir="auto">[x] Disassembling || HandMade</td></tr>
+</table>
+</section>
+</main>
+
+<script>
+(() => {
+    const tabs = Array.from(document.querySelectorAll('.other-tab'));
+    const panels = Array.from(document.querySelectorAll('.sheet-panel'));
+    const validIds = new Set(panels.map(p => p.id));
+
+    function activate(tabId, updateHash) {
+        if (!validIds.has(tabId)) tabId = 'tab-0';
+        tabs.forEach(t => t.classList.toggle('active', t.dataset.tab === tabId));
+        panels.forEach(p => p.classList.toggle('active', p.id === tabId));
+        if (updateHash && location.hash !== '#' + tabId) {
+            history.replaceState(null, '', '#' + tabId);
+        }
+        window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    tabs.forEach(btn => {
+        btn.addEventListener('click', () => activate(btn.dataset.tab, true));
+    });
+
+    document.addEventListener('click', (e) => {
+        const jump = e.target.closest('a.tab-jump');
+        if (jump && jump.dataset.tab) {
+            e.preventDefault();
+            activate(jump.dataset.tab, true);
+        }
+    });
+
+    const initialHash = location.hash.replace(/^#/, '');
+    if (initialHash && validIds.has(initialHash)) {
+        activate(initialHash, false);
+    }
+
+    window.addEventListener('hashchange', () => {
+        const id = location.hash.replace(/^#/, '');
+        if (validIds.has(id)) activate(id, false);
+    });
+})();
+</script>
+</body>
 </html>
