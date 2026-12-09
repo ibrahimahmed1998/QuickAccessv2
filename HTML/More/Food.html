@@ -1,19 +1,337 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>قائمة الأكلات | فطار وغداء</title>
+  <link rel="icon" href="../../css/icon1.jpg" type="image/x-icon" />
+  <link rel="stylesheet" type="text/css" href="../../css/css/bootstrap.min.css" />
+  <link rel="stylesheet" type="text/css" href="../../css/new2.css" />
+  <style>
+    :root {
+      --food-bg: linear-gradient(135deg, #0b0d17 0%, #151227 100%);
+      --food-card: #171a2b;
+      --food-item-bg: #101322;
+      --food-border: rgba(255, 255, 255, 0.08);
+      --food-text: #e6e9f4;
+      --food-muted: #9aa3bd;
+      --food-breakfast: #f59e0b;
+      --food-lunch: #10b981;
+      --food-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
 
-فطار
-بصارة
-بطاطس مهروسة 
-بابا غنوج
-المسقعة البلدي (بالباذنجان والفلفل والطماطم)
-البليلة (قمح مسلوق باللبن)
-الشوفان باللبن أو البيض
-البطاطا الحلوة المشوية
----------
-غداء
-كشري 
-أسماك السردين البلدي أو الماكريل (مشوي أو صينية)
-اللوبيا
-السبانخ أو الملوخية
-الكرنب أو القرنبيط
-طاجن لسان العصفور بالكبد والقوانص
-طاجن تورلي الخضار (بكبد وقوانص أو بدون لحوم)
-كبدة الفراخ أو القوانص (مع بصل وفلفل)
+    html[data-theme="light"] {
+      --food-bg: linear-gradient(135deg, #f4f7fb 0%, #e9eff8 100%);
+      --food-card: #ffffff;
+      --food-item-bg: #f8fafc;
+      --food-border: #d5deea;
+      --food-text: #172b42;
+      --food-muted: #52657a;
+      --food-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    body {
+      background: var(--food-bg);
+      color: var(--food-text);
+      font-family: "Cairo", "Tajawal", "Segoe UI", Tahoma, sans-serif;
+      min-height: 100vh;
+      margin: 0;
+      padding: 80px 16px 48px;
+    }
+
+    .food-container {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .food-header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .food-header h1 {
+      font-size: 2.1rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .food-header p {
+      color: var(--food-muted);
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    .food-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .food-search {
+      flex: 1 1 260px;
+      max-width: 420px;
+      padding: 11px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--food-border);
+      background: var(--food-card);
+      color: var(--food-text);
+      font-size: 0.98rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .food-search:focus {
+      border-color: var(--food-breakfast);
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2);
+    }
+
+    .food-random-btn {
+      padding: 11px 20px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    .food-random-btn:hover {
+      transform: translateY(-2px);
+      opacity: 0.95;
+    }
+
+    .suggestion-banner {
+      display: none;
+      background: var(--food-card);
+      border: 1px solid var(--food-breakfast);
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 24px;
+      text-align: center;
+      box-shadow: var(--food-shadow);
+    }
+
+    .suggestion-banner.visible {
+      display: block;
+    }
+
+    .food-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 22px;
+    }
+
+    .meal-card {
+      background: var(--food-card);
+      border: 1px solid var(--food-border);
+      border-top: 4px solid transparent;
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: var(--food-shadow);
+    }
+
+    .meal-card.breakfast {
+      border-top-color: var(--food-breakfast);
+    }
+
+    .meal-card.lunch {
+      border-top-color: var(--food-lunch);
+    }
+
+    .meal-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--food-border);
+    }
+
+    .meal-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .meal-count {
+      font-size: 0.85rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--food-item-bg);
+      color: var(--food-muted);
+      border: 1px solid var(--food-border);
+    }
+
+    .meal-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .meal-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 11px;
+      background: var(--food-item-bg);
+      border: 1px solid var(--food-border);
+      cursor: pointer;
+      line-height: 1.6;
+      transition: transform 0.15s ease, border-color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .meal-item:hover {
+      transform: translateX(-3px);
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    html[data-theme="light"] .meal-item:hover {
+      border-color: #94a3b8;
+    }
+
+    .meal-item.checked {
+      opacity: 0.65;
+      text-decoration: line-through;
+    }
+
+    .meal-bullet {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-top: 8px;
+      flex-shrink: 0;
+    }
+
+    .breakfast .meal-bullet {
+      background: var(--food-breakfast);
+    }
+
+    .lunch .meal-bullet {
+      background: var(--food-lunch);
+    }
+
+    .meal-note {
+      color: var(--food-muted);
+      font-size: 0.9em;
+    }
+
+    .empty-state {
+      display: none;
+      text-align: center;
+      color: var(--food-muted);
+      padding: 16px 0 4px;
+    }
+  </style>
+</head>
+<body>
+  <script src="../../js/nav.js"></script>
+
+  <main class="food-container">
+    <header class="food-header">
+      <h1>🍽️ أفكار الوجبات اليومية</h1>
+      <p>قائمة سريعة ومنظمة لاختيار الفطار والغداء بسهولة</p>
+    </header>
+
+    <div class="food-toolbar">
+      <input
+        id="foodSearch"
+        class="food-search"
+        type="search"
+        placeholder="ابحث عن أكلة..."
+        aria-label="ابحث عن أكلة"
+      />
+      <button id="randomMealBtn" class="food-random-btn" type="button">
+        🎲 اقترح وجبة اليوم
+      </button>
+    </div>
+
+    <div id="suggestionBanner" class="suggestion-banner" aria-live="polite"></div>
+
+    <section class="food-grid">
+      <article class="meal-card breakfast" data-section="breakfast">
+        <div class="meal-card-header">
+          <h2 class="meal-title">☀️ فطار</h2>
+          <span class="meal-count" data-count>7 أكلات</span>
+        </div>
+        <ul class="meal-list">
+          <li class="meal-item"><span class="meal-bullet"></span><span>بصارة</span></li>
+          <li class="meal-item"><span class="meal-bullet"></span><span>بطاطس مهروسة</span></li>
+          <li class="meal-item"><span class="meal-bullet"></span><span>بابا غنوج</span></li>
+          <li class="meal-item"><span class="meal-bullet"></span><span>المسقعة البلدي <span class="meal-note">(بالباذنجان والفلفل والطماطم)</span></span></li>
+          <li class="meal-item"><span class="meal-bullet"></span><span>البليلة <span class="meal-note">(قمح مسلوق باللبن)</span></span></li>
+          <li class="meal-item"><span class="meal-bullet"></span><span>الشوفان باللبن أو البيض</span></li>
+          <li class="meal-item"><span class="meal-bullet"></span><span>البطاطا الحلوة المشوية</span></li>
+        </ul>
+        <p class="empty-state">لا توجد نتائج مطابقة في الفطار</p>
+      </article>
+
+      <article class="meal-card lunch" data-section="lunch">
+        <div class="meal-card-header">
+          <h2 class="meal-title">🍲 غداء</h2>
+          <span class="meal-count" data-count>8 أكلات</span>
+        </div>
+        <ul class="meal-list">
+          <li class="meal-item"><span class="meal-bullet"></span><span>كشري</span></li>
+          <li class="meal-item"><span class="meal-bullet"></span><span>أسماك السردين البلدي أو الماكريل <span class="meal-note">(مشوي أو صينية)</span></span></li>
+          <li class="meal-item"><span class="meal-bullet"></span><span>اللوبيا</span></li>
+          <li class="meal-item"><span class="meal-bullet"></span><span>السبانخ أو الملوخية</span></li>
+          <li class="meal-item"><span class="meal-bullet"></span><span>الكرنب أو القرنبيط</span></li>
+          <li class="meal-item"><span class="meal-bullet"></span><span>طاجن لسان العصفور بالكبد والقوانص</span></li>
+          <li class="meal-item"><span class="meal-bullet"></span><span>طاجن تورلي الخضار <span class="meal-note">(بكبد وقوانص أو بدون لحوم)</span></span></li>
+          <li class="meal-item"><span class="meal-bullet"></span><span>كبدة الفراخ أو القوانص <span class="meal-note">(مع بصل وفلفل)</span></span></li>
+        </ul>
+        <p class="empty-state">لا توجد نتائج مطابقة في الغداء</p>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    const searchInput = document.getElementById('foodSearch');
+    const randomBtn = document.getElementById('randomMealBtn');
+    const banner = document.getElementById('suggestionBanner');
+    const cards = document.querySelectorAll('.meal-card');
+
+    document.querySelectorAll('.meal-item').forEach((item) => {
+      item.addEventListener('click', () => {
+        item.classList.toggle('checked');
+      });
+    });
+
+    searchInput.addEventListener('input', () => {
+      const query = searchInput.value.trim();
+      cards.forEach((card) => {
+        const items = card.querySelectorAll('.meal-item');
+        let visibleCount = 0;
+        items.forEach((item) => {
+          const match = item.textContent.includes(query);
+          item.style.display = match ? 'flex' : 'none';
+          if (match) visibleCount++;
+        });
+        card.querySelector('[data-count]').textContent = `${visibleCount} أكلات`;
+        card.querySelector('.empty-state').style.display = visibleCount === 0 ? 'block' : 'none';
+      });
+    });
+
+    randomBtn.addEventListener('click', () => {
+      const breakfastItems = document.querySelectorAll('[data-section="breakfast"] .meal-item');
+      const lunchItems = document.querySelectorAll('[data-section="lunch"] .meal-item');
+      const pick = (list) => list[Math.floor(Math.random() * list.length)].textContent.trim();
+
+      banner.innerHTML = `✨ <strong>اقتراح اليوم:</strong> فطار: <u>${pick(breakfastItems)}</u> — غداء: <u>${pick(lunchItems)}</u>`;
+      banner.classList.add('visible');
+    });
+  </script>
+</body>
+</html>
